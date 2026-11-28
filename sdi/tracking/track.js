@@ -56,6 +56,10 @@
     post(b);
   }
 
+  // Anti-duplicidade: se a página já tem o próprio código do pixel, este script não dispara nada no pixel
+  // (nem no navegador nem no servidor); só grava o funil. Assim nenhum evento conta duas vezes.
+  var pagePixel = !!(window.fbq && (window.fbq.getState ? (window.fbq.getState().pixels || []).length : d.querySelector('script[src*="fbevents.js"]')));
+  if (pagePixel) { C.pixel = ''; C.serverOff = 1; }
   // Pixel do navegador: o mesmo event_id vai para o servidor e a Meta conta uma vez só.
   if (C.pixel && !window.fbq) {
     var f = function () { f.callMethod ? f.callMethod.apply(f, arguments) : f.queue.push(arguments); };
@@ -64,13 +68,18 @@
   }
   if (C.pixel) { window.fbq('set', 'autoConfig', false, C.pixel); window.fbq('init', C.pixel, { external_id: sid }); }
   function meta(name, extra) {
+    // Uma vez por página e sessão para visita e conteúdo; o checkout só a cada 30 minutos.
+    var onceKey = 't_m_' + name + (name === 'InitiateCheckout' ? '' : '_' + location.pathname);
+    var last = Number(ss(onceKey) || 0); var gap = name === 'InitiateCheckout' ? 30 * 60e3 : 12 * 3600e3;
+    if (last && Date.now() - last < gap) return;
+    ss(onceKey, String(Date.now()));
     var id = uuid();
     if (C.pixel && window.fbq) {
       var p = name === 'PageView' ? {} : (C.value != null ? { value: Number(C.value), currency: C.currency || 'USD' } : {});
       if (name !== 'PageView' && C.contentId) { p.content_ids = [C.contentId]; p.content_type = 'product'; }
       window.fbq('trackSingle', C.pixel, name, p, { eventID: id });
     }
-    var x = { event_id: id }; for (var k in extra || {}) x[k] = extra[k];
+    var x = C.serverOff ? { pixel: 'pagina' } : { event_id: id }; for (var k in extra || {}) x[k] = extra[k];
     send(name, x);
   }
   meta('PageView');
