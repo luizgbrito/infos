@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C0704">
+<title>Acesse a sua Novena das 9 Palavras</title>
+<meta name="description" content="Sua Novena das 9 Palavras já está pronta. Abra e instale no seu celular para rezar todos os dias, como um aplicativo.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230C0704'/><circle cx='32' cy='33' r='20' fill='none' stroke='%23C9A24A' stroke-width='2.4'/><path d='M32 18 V46 M23 27 H41' stroke='%23C9A24A' stroke-width='3' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+<style>
+  :root{
+    --bg:#0C0704; --bg2:#140C05; --card:#170E06; --linha:#2E2013;
+    --ouro:#C9A24A; --ouro-cl:#F0CD7A; --ouro-esc:#8A6B24;
+    --texto:#E6DBC6; --texto2:#C9B48E; --branco:#F6E4B6;
+    --borda1:#4A3418; --borda2:#3A2814;
+    --verde:#3E9B67; --verde-d:#2E7A50;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg)}
+  body{font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--texto);line-height:1.6;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:500px;margin:0 auto;min-height:100dvh;background:var(--bg);border-left:1px solid #1c1206;border-right:1px solid #1c1206}
+  h1,h2,.serif{font-family:'Cormorant Garamond',Georgia,'Times New Roman',serif;line-height:1.14}
+
+  .top{background:linear-gradient(180deg,#1D1208,var(--bg2));padding:13px 16px;text-align:center;border-bottom:1px solid var(--linha)}
+  .top .k{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ouro);font-weight:800}
+  .top .t{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;color:var(--branco);margin-top:2px}
+
+  main{padding:20px 16px 0}
+
+  .halo{width:110px;height:110px;margin:2px auto 12px;border-radius:50%;overflow:hidden;border:2px solid var(--ouro-esc);box-shadow:0 12px 30px rgba(0,0,0,.55)}
+  .halo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+
+  h1{font-size:clamp(26px,6.8vw,33px);font-weight:600;text-align:center;color:var(--branco);margin:0 0 8px}
+  h1 em{font-style:italic;color:var(--ouro-cl)}
+  .lead{text-align:center;color:var(--texto2);font-size:16.5px;max-width:410px;margin:0 auto 18px;line-height:1.6}
+  .lead b{color:var(--texto)}
+
+  .tap{display:block;text-align:center;color:var(--ouro-cl);font-size:14px;font-weight:700;letter-spacing:.4px;margin:0 0 8px}
+  .enter{display:block;width:100%;max-width:410px;margin:0 auto 8px;border:none;border-radius:13px;padding:20px 18px;
+    background:linear-gradient(180deg,#D8AC52,#BD8F34);color:#1A1004;font-family:'Inter';font-size:18.5px;font-weight:800;
+    letter-spacing:.3px;text-align:center;text-decoration:none;line-height:1.3;box-shadow:0 5px 0 #7D5C1C;min-height:62px}
+  .enter:active{transform:translateY(3px);box-shadow:0 2px 0 #7D5C1C}
+
+  .guard{max-width:430px;margin:18px auto 6px;background:linear-gradient(160deg,#1B140A,#14100A);border:1px solid var(--borda1);border-radius:14px;padding:16px 16px 14px}
+  .guard .gt{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;color:var(--ouro-cl);text-align:center;margin-bottom:4px}
+  .guard .gp{text-align:center;color:var(--texto2);font-size:14px;margin-bottom:12px}
+  .guard .gp b{color:var(--branco)}
+  .grow{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;border-top:1px solid #241809}
+  .grow:first-of-type{border-top:none}
+  .grow .gn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--borda2);color:var(--ouro-cl);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .grow .gx{font-size:14.5px;color:var(--texto);line-height:1.5}
+  .grow .gx b{color:var(--ouro-cl)}
+
+  .addr{max-width:410px;margin:16px auto 6px;background:var(--card);border:1px solid var(--linha);border-radius:12px;padding:13px 14px;text-align:center}
+  .addr .lb{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--texto2)}
+  .addr .u{display:block;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--ouro-cl);word-break:break-all;margin-top:2px}
+  .note{max-width:410px;margin:12px auto 0;font-size:13.5px;color:var(--texto2);text-align:center;line-height:1.55}
+  .note b{color:var(--texto)}
+
+  .rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:30px auto 8px;max-width:360px;color:var(--ouro);font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;text-align:center}
+  .rule::before,.rule::after{content:"";height:1px;flex:1;background:var(--linha)}
+  .rulesub{text-align:center;color:var(--texto2);font-size:13.5px;margin:0 auto 18px;max-width:360px}
+
+  .card{background:linear-gradient(160deg,#170E06,#120B05);border:1px solid var(--borda2);border-radius:14px;padding:16px 16px 6px;margin:0 auto 14px;max-width:440px}
+  .card h3{font-family:'Inter';font-size:16px;font-weight:800;color:var(--ouro-cl);display:flex;align-items:center;gap:10px;margin-bottom:6px;letter-spacing:.3px}
+  .card h3 .ic{flex:0 0 auto;width:30px;height:30px;border-radius:8px;background:#2A1A0B;border:1px solid var(--borda1);display:flex;align-items:center;justify-content:center}
+  ol.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0 8px}
+  ol.steps li{counter-increment:s;position:relative;padding:11px 4px 11px 42px;font-size:15px;color:var(--texto);line-height:1.5;border-top:1px solid #241809}
+  ol.steps li:first-child{border-top:none}
+  ol.steps li::before{content:counter(s);position:absolute;left:4px;top:9px;width:27px;height:27px;border-radius:50%;
+    background:var(--borda2);color:var(--ouro-cl);font-family:'Inter';font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  ol.steps li b{color:var(--ouro-cl)}
+  .done{background:linear-gradient(160deg,#1A2410,#141A0B);border:1px solid #4D6B22;border-radius:9px;padding:11px 12px;margin:2px 0 14px;font-size:14px;color:#C9D9AE;text-align:center;line-height:1.5}
+  .done b{color:#A8D16A}
+  .other{display:block;margin:0 auto 6px;background:none;border:1px solid var(--borda1);color:var(--texto2);border-radius:10px;padding:11px 16px;font-family:'Inter';font-size:14px;font-weight:600;cursor:pointer}
+  .other:active{background:#1a1208}
+
+  .pedido{max-width:430px;margin:18px auto 6px;background:linear-gradient(160deg,#1B140A,#14100A);border:1px solid var(--borda1);border-radius:14px;padding:14px 16px 8px}
+  .pedido .pt{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;color:var(--ouro-cl);text-align:center;margin-bottom:4px}
+  .prow{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-top:1px solid #241809}
+  .prow:first-of-type{border-top:none}
+  .prow[hidden]{display:none}   /* 27/11: sem isto a linha do Ano (e a do Anjo) aparecia pra quem não comprou */
+  .prow .pi{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:#1E2A12;border:1px solid #4D6B22;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .prow .pi.vela{background:#2A1A0B;border-color:var(--borda1)}
+  .prow .px{font-size:15px;color:var(--texto);line-height:1.5}
+  .prow .px b{color:var(--branco);display:block;font-size:15.5px}
+  .zap{max-width:430px;margin:12px auto 6px;background:linear-gradient(160deg,#10241A,#0C1A12);border:1px solid #2F6B47;border-radius:14px;padding:14px 16px;text-align:center}
+  .zap .zt{font-size:15.5px;font-weight:800;color:#9BE3B5;margin-bottom:4px}
+  .zap p{font-size:14.5px;color:#D3E8DA;line-height:1.55}
+  .zap p b{color:#FFFFFF}
+  .zap .num{display:inline-block;margin-top:8px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:#9BE3B5;letter-spacing:.5px}
+
+  footer{text-align:center;margin-top:22px;padding:22px 22px 34px;border-top:1px solid var(--linha);color:var(--texto2);font-size:12px;line-height:1.7}
+  footer .fname{font-family:'Cormorant Garamond',serif;color:var(--ouro);font-size:16px;font-weight:600;letter-spacing:.5px;display:block;margin-bottom:4px}
+  .lead,.leg,.note,.prow .px,.zap p,.gp,.p .x{text-wrap:pretty}
+  h1,.lead,.leg{text-wrap:balance}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="k">Compra confirmada 🙏</div>
+    <div class="t">Novena das 9 Palavras</div>
+  </div>
+
+  <main>
+    <div class="halo"><img src="santa.jpg" alt="Nossa Senhora Desatadora dos Nós"></div>
+
+    <h1>Sua Novena <em>já está pronta</em></h1>
+    <p class="lead">Toque no botão dourado para <b>abrir agora</b>. É muito fácil, eu te acompanho passo a passo.</p>
+
+    <span class="tap">Toque aqui embaixo ⤵</span>
+    <a class="enter" id="enterBtn" href="https://novena-9-palavras.vercel.app/">▶ ABRIR MINHA NOVENA</a>
+
+    <div class="pedido">
+      <div class="pt">O que já é seu</div>
+      <div class="prow">
+        <span class="pi">✅</span>
+        <span class="px"><b>Novena das 9 Palavras</b>Liberada agora. É só tocar no botão dourado.</span>
+      </div>
+      <div class="prow" id="rowAno" hidden>
+        <span class="pi">✅</span>
+        <span class="px"><b>O Ano com Maria</b>Liberado no mesmo aplicativo da sua novena.</span>
+      </div>
+      <div class="prow" id="rowAnjo" hidden>
+        <span class="pi">✅</span>
+        <span class="px"><b>O Nome do Seu Anjo</b>Guardado no mesmo aplicativo, na tela "O seu Anjo da Guarda".</span>
+      </div>
+      <div class="prow">
+        <span class="pi vela">🕯️</span>
+        <span class="px"><b>Seu nome no altar</b>Se você marcou no seu pedido, o seu nome vai para o altar, aos pés de Nossa Senhora. A foto chega no seu WhatsApp.</span>
+      </div>
+    </div>
+
+    <div class="zap">
+      <div class="zt">📱 Fique de olho no seu WhatsApp</div>
+      <p>Em alguns minutos, a <b>Irmã Camila</b> te chama pra confirmar tudo. Toque em <b>“Receber meu acesso”</b> e ela te envia o link da novena e, se você marcou, a foto do seu nome no altar.</p>
+      <span class="num">(69) 94201-2104</span>
+      <p>Salve o número com o nome <b>Irmã Camila · Novena</b>.</p>
+    </div>
+
+    <div class="guard">
+      <div class="gt">Guarde para não perder nunca</div>
+      <p class="gp">Pode ficar em paz: seu acesso é <b>para sempre</b> e ele fica em <b>dois lugares seguros</b>.</p>
+      <div class="grow">
+        <span class="gn">1</span>
+        <span class="gx"><b>O ícone no seu celular.</b> Aqui embaixo eu te ensino a deixar ele na tela. Depois você entra com <b>um único toque</b>, igual ao WhatsApp, sem procurar nada.</span>
+      </div>
+      <div class="grow">
+        <span class="gn">2</span>
+        <span class="gx"><b>O seu e-mail.</b> Também enviamos esse mesmo acesso por e-mail. Se um dia perder esta página, <b>procure no seu e-mail</b> e pronto.</span>
+      </div>
+    </div>
+
+    <div class="addr">
+      <span class="lb">Ou digite este endereço no seu celular</span>
+      <span class="u">novena-9-palavras.vercel.app</span>
+    </div>
+    <p class="note">Está no computador? Pegue o <b>celular</b> e digite esse endereço. É no celular que a Novena vira aplicativo, pra ficar sempre na palma da sua mão.</p>
+
+    <div class="rule">Deixe o ícone no seu celular</div>
+    <p class="rulesub" id="ruleSub">Siga estes passos uma única vez.</p>
+
+    <div class="card" id="cardIOS">
+      <h3><span class="ic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F0CD7A"><path d="M16.5 3c.1 1.2-.4 2.3-1.1 3.1-.7.8-1.9 1.4-3 1.3-.1-1.2.5-2.4 1.2-3.1.7-.8 1.9-1.3 2.9-1.3zM19 17.4c-.5 1.1-.7 1.6-1.3 2.6-.9 1.4-2.1 3.1-3.6 3.1-1.3 0-1.7-.9-3.5-.8-1.8 0-2.2.8-3.5.8-1.5 0-2.6-1.5-3.5-2.9C1.3 17.7.6 13.3 2.2 10.4c.9-1.6 2.4-2.5 3.9-2.5 1.4 0 2.3.9 3.5.9 1.1 0 1.8-.9 3.5-.9 1.3 0 2.7.7 3.7 2-3.2 1.8-2.7 6.3.2 7.5z"/></svg>
+      </span>No iPhone (Safari)</h3>
+      <ol class="steps">
+        <li>Se você tocou no botão dourado, a Novena já está aberta no <b>Safari</b>.</li>
+        <li>Toque no botão <b>Compartilhar</b> embaixo (o quadradinho com uma seta pra cima ↑).</li>
+        <li>Deslize e toque em <b>“Adicionar à Tela de Início”</b>.</li>
+        <li>Toque em <b>“Adicionar”</b> no canto de cima. Pronto! 💛</li>
+      </ol>
+      <div class="done">O ícone da <b>Novena</b> fica na tela do seu iPhone. Pra rezar, é só tocar nele.</div>
+    </div>
+
+    <div class="card" id="cardAND">
+      <h3><span class="ic">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#F0CD7A"><path d="M6 9v10.5C6 20.3 6.7 21 7.5 21H9v-4h6v4h1.5c.8 0 1.5-.7 1.5-1.5V9H6zm10.9-5.6 1.1-1.9c.1-.2 0-.4-.1-.5-.2-.1-.4 0-.5.1l-1.1 2A6.8 6.8 0 0 0 12 2.5c-1.5 0-2.9.4-4.2 1.1L6.7 1.6c-.1-.2-.3-.2-.5-.1-.1.1-.2.3-.1.5l1.1 1.9A6.5 6.5 0 0 0 5 8h14a6.5 6.5 0 0 0-2.1-4.6zM9.5 6.2a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4zm5 0a.7.7 0 1 1 0-1.4.7.7 0 0 1 0 1.4z"/></svg>
+      </span>No Android (Chrome)</h3>
+      <ol class="steps">
+        <li>Se você tocou no botão dourado, a Novena já está aberta no <b>Chrome</b>.</li>
+        <li>Toque no <b>menu dos três pontinhos</b> (no canto de cima).</li>
+        <li>Toque em <b>“Instalar aplicativo”</b> (ou “Adicionar à tela inicial”).</li>
+        <li>Toque em <b>“Instalar”</b>. Pronto! 💛</li>
+      </ol>
+      <div class="done">O ícone da <b>Novena</b> fica na tela do seu celular. Pra rezar, é só tocar nele.</div>
+    </div>
+
+    <button class="other" id="toggleOther" hidden>Tenho outro tipo de celular</button>
+
+    <p class="note">Ficou com dúvida pra instalar? Não se preocupe: mesmo sem instalar, sua Novena <b>está garantida</b>. Abra o seu e-mail quando quiser rezar e entre por ali. Instalar o ícone é só pra ficar mais rápido.</p>
+
+    <footer>
+      <span class="fname">Nossa Senhora Desatadora dos Nós</span>
+      Novena das 9 Palavras · seu acesso é para sempre
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAnd = /Android/.test(ua);
+  var ios = document.getElementById('cardIOS'), and = document.getElementById('cardAND');
+  var tog = document.getElementById('toggleOther'), sub = document.getElementById('ruleSub');
+  if (isIOS && !isAnd) { and.hidden = true; tog.hidden = false; sub.textContent = 'Estes são os passos para iPhone. Faça uma única vez.'; }
+  else if (isAnd) { ios.hidden = true; tog.hidden = false; sub.textContent = 'Estes são os passos para Android. Faça uma única vez.'; }
+  else { sub.textContent = 'Escolha o seu celular e siga os passos uma única vez.'; }
+  if (tog) tog.addEventListener('click', function(){ ios.hidden = false; and.hidden = false; tog.hidden = true; sub.textContent = 'Escolha o seu celular e siga os passos uma única vez.'; });
+  /* Quem comprou o Ano com Maria chega aqui pela página de sucesso da Hubla
+     com ?ano=1 na URL. O app recebe o mesmo sinal e abre o Ano na hora.
+     Quem recusou chega sem nada e o link continua o de sempre. */
+  /* 27/11: quem comprou O Nome do Seu Anjo chega com ?anjo=MM-DD (o dia em que nasceu) e o app abre o anjo dela. */
+  var qa = [], aj = (location.search.match(/[?&]anjo=(\d{2}-\d{2})/) || [])[1];
+  if (/[?&]ano=1/.test(location.search)) qa.push('ano=1');
+  if (aj) { qa.push('anjo=' + aj); var rj = document.getElementById('rowAnjo'); if (rj) rj.hidden = false; }
+  if (qa.length) {
+    var bt = document.getElementById('enterBtn');
+    if (bt) bt.href = 'https://novena-9-palavras.vercel.app/?' + qa.join('&');
+  }
+  if (/[?&]ano=1/.test(location.search)) {
+    var ra = document.getElementById('rowAno');
+    if (ra) ra.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

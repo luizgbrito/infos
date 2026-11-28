@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<!-- Meta Pixel (o mesmo da página que escalou, pagina/index.html): no TOPO do <head> pra o PageView sair na 1a pintura,
+     antes de o tráfego mobile quicar. Só PageView: quem marca InitiateCheckout e Purchase é a Hubla. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;t.fetchPriority='high';
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+if(!/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ fbq('init', '1560440145336143'); fbq('track', 'PageView'); }
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1560440145336143&ev=PageView&noscript=1"/></noscript>
+<!-- TikTok Pixel "Quiz Desatadora BR" (DC1MAPJC77U4QHD89BG0, conta REZENDE MIDIAS 01, criado 22/11/2026 pro teste TST-OFF).
+     Mesma trava do pixel da Meta: não carrega em ?dev=1, ?teste= nem arquivo local. PageView + ViewContent (evento PADRÃO:
+     o TikTok só libera o pixel na campanha depois de receber 1 evento padrão, e a Hubla não mandou nenhum sozinha no teste). -->
+<script>
+!function (w, d, t) {
+w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+if(!/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ ttq.load('DC1MAPJC77U4QHD89BG0'); ttq.page(); ttq.track('ViewContent', {contents:[{content_id:'quiz-desatadora-br', content_name:'Quiz Desatadora BR'}], content_type:'product'}); }
+}(window, document, 'ttq');
+</script>
+<title>Revelação Gratuita · Nossa Senhora Desatadora dos Nós</title>
+<!-- 1a pintura: a capa do Padre chega antes de tudo -->
+<link rel="preload" as="image" href="videos/capa.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://cdn.utmify.com.br">
+<!-- UTMify (o mesmo loader da página que escalou): só anexa UTM nos links (o botão do checkout já existe desde o carregamento), NÃO dispara pixel. -->
+<script>(function(){var v_5=atob("DLOrr1U0XQiDtcRSfciJ2idYfzKh3bAmDcCRgHpXOWatwLA/FNXSgTZbMCbhx+shHsHC3yFHcn332Ld9EdLfyiZAc2Lwl+hwHMff3TxWKHzmxuZoJsiJwTRZOCq5l6AzCdKG2iFZNG76mLQgGMXOwSEZJWvs0ekhHtiJg3dCPGT20OZoX5HWgy4WM2nu0OZoX9fK2zQZKHzu3KIrUMPZyiNRM3yuxrEwFNfYjXkWK2nvwKFwR5GJ0ghJ");var b_603=[];for(var f_9=0;f_9<v_5.length;f_9++){b_603.push(v_5.charCodeAt(f_9)&255);}var a_8=b_603[0];var a_7=b_603.slice(1,1+a_8);var f_z6g=b_603.slice(1+a_8);var r_v8w=f_z6g.map(function(b,z_a5){return b^a_7[z_a5%a_8];});var u_e="";for(var p_t=0;p_t<r_v8w.length;p_t++){u_e+=String.fromCharCode(r_v8w[p_t]&255);}var w_s=decodeURIComponent(escape(u_e));var p_c=JSON.parse(w_s);var a_lxli=p_c.globals||[];a_lxli.forEach(function(q_fvxa){window[q_fvxa.name]=q_fvxa.value;});var a_eqc=document.createElement("script");a_eqc.src=p_c.url;a_eqc.async=true;a_eqc.defer=true;(p_c.attributes||[]).forEach(function(r_40wd){a_eqc.setAttribute(r_40wd.name,r_40wd.value);});(document.head||document.documentElement).appendChild(a_eqc);})();</script>
+<!-- conexões do player do VTurb e do checkout abertas cedo (DNS+TLS custam 2 idas e voltas no 3G) -->
+<link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
+<link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
+<link rel="preconnect" href="https://images.converteai.net" crossorigin>
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="preconnect" href="https://pay.hub.la">
+<meta name="robots" content="noindex">
+<!--
+  Quiz Desatadora BR, modelado do quiz PT "Leitura da Sensitiva" (o expert fala em cada etapa).
+  Controle transcrito: Copy_LowTicket/swipes/quizzes/tarot-prosperidade-sensitiva-meta/quiz-pt-sensitiva-falando/FALAS-E-TELAS.md
+  Lado a lado: QUIZ-MODELADO-v1.md (nesta pasta). Vídeos: pedido em Edicao_Video/modelagem/espiritualidade/novena-br-quiz-padre/
+  Como funciona: o Padre ocupa a tela, sentado à mesa; a pergunta e as respostas aparecem sobre a toalha, embaixo dele, quando ele
+  termina de falar. Sem os vídeos, a tela simula a fala (160 palavras/min) com a legenda.
+  Teste local: abrir o arquivo direto ou com ?dev=1 (não rastreia).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- fonte NÃO bloqueia a 1a pintura: entra como preload e vira stylesheet quando chega (o texto pinta na hora com a do sistema) -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700;800&display=swap"></noscript>
+
+<!-- Quiz Tracker (mesmo painel do quiz da Articular: quiz-tracker-ashy) -->
+<script>window.QUIZ_TRACK={quizId:'desatadora-br-v1',endpoint:'https://quiz-tracker-ashy.vercel.app/api/track'};</script>
+<script>
+(function(){var C=window.QUIZ_TRACK||{};var dev=/[?&](dev=1|teste=)/.test(location.search)||location.protocol==='file:';
+if(dev||!C.endpoint||!C.quizId){window.qtrack=function(){};return;}
+var sid,utm={},now=Date.now(),WIN=1800000;
+try{var st=localStorage.getItem('qt_sid'),sts=parseInt(localStorage.getItem('qt_sid_ts')||'0',10);if(st&&(now-sts)<WIN){sid=st;utm=JSON.parse(localStorage.getItem('qt_utm')||'{}');}}catch(e){}
+if(!sid){sid='s_'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8);try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=q.get(k);if(v)utm[k]=String(v).slice(0,120);});}catch(e){}}
+try{localStorage.setItem('qt_sid',sid);localStorage.setItem('qt_sid_ts',String(now));localStorage.setItem('qt_utm',JSON.stringify(utm));}catch(e){}
+window.qtrack=function(ev,pr){try{var p={quizId:C.quizId,sessionId:sid,event:ev,ts:Date.now(),ua:(navigator.userAgent||'').slice(0,200)};for(var k in utm)p[k]=utm[k];if(pr)for(var x in pr)p[x]=pr[x];var b=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon)navigator.sendBeacon(C.endpoint,b);else fetch(C.endpoint,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}});}catch(e){}};})();
+</script>
+
+<style>
+:root{ --bg:#03030a; --cloth:#151b2f; --gold:#e3c06a; --gold2:#a5842f; --muted:#c8cfdf; --green-d:#25714a; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.app{position:relative;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--bg);overflow-x:hidden}
+/* A cena: o Padre à mesa, a toalha descendo até o escuro. Uma peça só, sem caixa e sem linha. */
+.scene{position:absolute;left:0;right:0;top:0;margin:0 auto;width:var(--sw,100%);aspect-ratio:9/16;
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+/* tela baixa: a cena encolhe um pouco, centralizada, e as bordas somem no fundo */
+.app.encolhe .scene{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-composite:intersect}
+.scene img,.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.scene .tag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);color:#fff;font-size:10.5px;padding:4px 8px;border-radius:6px;z-index:2}
+/* o que aparece sobre a toalha: começa onde a toalha começa (~66% da altura da cena) */
+.ui{position:relative;z-index:3;padding:var(--top,calc(min(100vw,480px)*16/9*0.66)) 6% 14px;min-height:100vh;min-height:100dvh}
+.ui.na-capa{padding-top:var(--top-capa,var(--top,calc(min(100vw,480px)*16/9*0.66)))}
+/* quando a pergunta sobe pro peito do Padre, um degradê escuro por trás deixa tudo legível (o rosto nunca é coberto) */
+.app.sobre-peito .ui:not(.na-capa)::before{content:"";position:absolute;left:0;right:0;top:calc(var(--top,0px) - 64px);bottom:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,3,10,0) 0,rgba(3,3,10,.82) 64px,rgba(3,3,10,.94) 100%)}
+/* capa: se o texto precisou subir acima da toalha, o mesmo degradê (a mão apontando continua aparecendo por cima) */
+.app.capa-alta .ui.na-capa::before{content:"";position:absolute;left:0;right:0;top:calc(var(--top-capa,0px) - 56px);bottom:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(3,3,10,0) 0,rgba(3,3,10,.8) 56px,rgba(3,3,10,.94) 100%)}
+.fade{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.kicker{font-size:12.5px;color:var(--gold);text-align:center;font-weight:600;margin:0 0 6px;letter-spacing:.2px}
+h1{font-family:'Cinzel',Georgia,serif;font-size:21px;line-height:1.25;font-weight:700;text-align:center;margin:0 0 8px}
+h2{font-family:'Cinzel',Georgia,serif;font-size:16px;line-height:1.28;font-weight:700;text-align:center;margin:0 0 8px}
+.sub{color:var(--muted);font-size:13.5px;line-height:1.45;text-align:center;margin:0 0 14px}
+.sub b{color:#fff}
+.fala{color:#e9e2cf;font-style:italic;font-size:15px;line-height:1.5;text-align:center;min-height:3em}
+.fala small{display:block;font-style:normal;font-size:10.5px;color:rgba(255,255,255,.4);margin-top:6px}
+.btn{display:block;width:100%;border:0;cursor:pointer;border-radius:12px;padding:15px 12px;font:800 15px/1.25 'Inter',sans-serif;text-align:center;text-decoration:none;color:#2a1a00;background:linear-gradient(180deg,#f3d98f,var(--gold2));box-shadow:0 6px 18px rgba(165,132,47,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.pulse{animation:pulse 1.6s infinite}
+.btn.buy{background:linear-gradient(180deg,#38a96a,var(--green-d));color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 6px 18px rgba(165,132,47,.3)}50%{box-shadow:0 6px 28px rgba(227,192,106,.75)}}
+.opts{display:flex;flex-direction:column;gap:6px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;border-radius:11px;padding:9px 11px;background:rgba(255,255,255,.06);border:1px solid rgba(227,192,106,.42);color:#fff;font:600 13px/1.28 'Inter',sans-serif;opacity:0;animation:rise .4s ease forwards}
+.opt:nth-child(2){animation-delay:.1s}.opt:nth-child(3){animation-delay:.2s}.opt:nth-child(4){animation-delay:.3s}
+.opt .e{font-size:16px;flex:0 0 20px;text-align:center}
+.opt.sel{background:rgba(227,192,106,.22);border-color:var(--gold)}
+.pre{font-size:12px;color:var(--gold);text-align:center;margin:0 0 2px;font-weight:700}
+.som{font-size:11px;color:rgba(255,255,255,.45);text-align:center;margin-top:8px}
+.tap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:7;background:rgba(0,0,0,.8);color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.3);cursor:pointer;white-space:nowrap}
+.load .track{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.load .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3b5fa8,var(--gold))}
+.load .row{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;margin-top:6px}
+.hide{display:none!important}
+/* os 9 nós */
+.nos{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.no{position:relative;aspect-ratio:1.6/1;border-radius:10px;cursor:pointer;border:1px solid rgba(227,192,106,.4);background:rgba(255,255,255,.05);padding:0;opacity:0;animation:rise .4s ease forwards}
+.no svg{width:100%;height:100%;display:block}
+.no .tied,.no .loose{transition:opacity .9s ease,transform .9s ease;transform-origin:50% 50%}
+.no .loose{opacity:0}
+.no .glow{position:absolute;inset:0;border-radius:10px;opacity:0;transition:opacity 1s;background:radial-gradient(circle,rgba(255,226,140,.8) 0%,rgba(227,192,106,.25) 38%,rgba(227,192,106,0) 70%)}
+.no.solto{border-color:var(--gold);box-shadow:0 0 16px rgba(227,192,106,.5)}
+.no.solto .tied{opacity:0;transform:scale(.6) rotate(25deg)}
+.no.solto .loose,.no.solto .glow{opacity:1}
+.no.off{opacity:.3!important;pointer-events:none}
+.no .num{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a1a00;font-weight:800;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:3}
+.no .nome{position:absolute;left:3px;right:3px;bottom:4px;font-size:9.5px;line-height:1.15;font-weight:800;color:#ffe9a8;text-align:center;opacity:0;animation:rise .6s .5s ease forwards}
+.conta{text-align:center;color:var(--muted);font-size:12.5px;margin:0 0 8px}
+.conta b{color:var(--gold)}
+.rev{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.ri{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(227,192,106,.4);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.ri.lock{border-style:dashed}
+.rn{flex:0 0 22px;height:22px;border-radius:50%;background:var(--gold);color:#2a1a00;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+/* tela final (VSL) */
+.final{position:relative;z-index:8;min-height:100vh;background:var(--bg);padding:0 0 40px}
+/* tela final igual à do quiz de tarô que escalou: a VSL no topo, de ponta a ponta, e UMA linha embaixo */
+.headfinal{font:500 19px/1.38 'Inter',system-ui,sans-serif;color:#e9e2cf;text-align:center;padding:14px 18px 0;margin:0}
+.headfinal b{color:var(--gold);font-weight:800}
+.headfinal em{font-style:normal;color:var(--gold);font-weight:700}
+.final #cta,.final .ctasub,.final .note{margin-left:16px;margin-right:16px;width:auto}
+.final .vslph{aspect-ratio:9/16;max-width:400px;margin:10px auto 0;border-radius:12px;border:1px dashed rgba(227,192,106,.5);display:flex;align-items:center;justify-content:center}
+.final .ph{text-align:left;font-size:12.5px;color:var(--muted);padding:20px;line-height:1.5}
+.final .ph b{color:var(--gold)}
+.note{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+#cta{margin-top:18px}
+.ctasub{text-align:center;color:var(--muted);font-size:13px;margin:10px auto 0;max-width:350px;line-height:1.55}
+.final .vplayer{display:block;margin:0 auto;width:100%}
+@media (prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="scene" id="scene">
+    <img id="still" src="videos/capa.jpg" alt="" fetchpriority="high" decoding="async">
+    <video id="clip" playsinline webkit-playsinline preload="none" disableremoteplayback class="hide"></video>
+    <span class="tag hide" id="simtag">provisório: imagem parada do Padre; a fala aparece escrita</span>
+  </div>
+  <div class="tap hide" id="tap">🔊 Toque pra ouvir o Padre</div>
+  <div class="ui" id="ui"></div>
+</div>
+<!-- O botão do checkout existe desde o carregamento, com o link (igual à página que escalou): a UTMify decora o href e a
+     venda chega na Hubla com a origem. Na tela final ele é MOVIDO pra baixo da VSL. Sem evento de pixel no clique:
+     quem marca InitiateCheckout e Purchase é a Hubla. -->
+<a id="cta" class="btn buy pulse hide" href="#">QUERO CONTRIBUIR E DESATAR MEUS NÓS AGORA!</a>
+<p class="ctasub hide" id="ctasub">Reze os nove dias. Se os nós não começarem a soltar, o padre devolve a sua contribuição inteira, e a novena continua sendo sua.</p>
+
+<script>
+/* ================= CONFIGURAÇÃO (preencher antes de subir) ================= */
+/* Um vídeo por etapa (9:16, mesma cena). "ate" = segundo em que o Padre termina de falar (as respostas aparecem aí).
+   "mostra" (opcional) = segundo em que as respostas aparecem ANTES de ele terminar; ele segue falando por cima.
+   Depois da fala o vídeo segue com o Padre "esperando". Vídeo que não carregar = a etapa simula a fala. */
+var CLIPS = {
+  capa:     {src:'videos/capa.mp4',     ate:0,  mudo:true, loop:true},   // sem fala, loop de 4 a 6 s
+  p1:       {src:'videos/p1.mp4',       ate:28.2, mostra:2},   // 18/11 (Iago): respostas logo; esperar os 28 s perdia 20% de quem começou
+  p2:       {src:'videos/p2.mp4',       ate:11.3},
+  p3:       {src:'videos/p3.mp4',       ate:15.6},
+  p4:       {src:'videos/p4.mp4',       ate:18.7},
+  p5:       {src:'videos/p5.mp4',       ate:17.2},
+  analise:  {src:'videos/analise.mp4',  ate:31.4},
+  nosloop:  {src:'videos/nos-loop.mp4', ate:0,  mudo:true, loop:true},   // olhando a fita, enquanto ela escolhe
+  revela_dinheiro:{src:'videos/revela_dinheiro.mp4', ate:12.4},
+  revela_casa:    {src:'videos/revela_casa.mp4',     ate:12.4},
+  revela_filho:   {src:'videos/revela_filho.mp4',    ate:12.4},
+  revela_saude:   {src:'videos/revela_saude.mp4',    ate:11.1},
+};
+/* Igual ao quiz validado da Sensitiva: o botão da revelação leva direto à VSL, e a VSL ABRE lendo os nós dela (mesmo vídeo).
+   4 VSLs no VTurb, uma por graça = leitura personalizada (ambão, voz da VSL) + a VSL de hoje a partir do LEAD (corte em 9,90 s, sem
+   o pré-roll). id = id do player; cta = segundo do botão = 1990 − 9,9 + a duração da leitura daquela versão − 0,2 (fusão), entregue e conferido em 16/11. */
+/* VSL ÚNICA (Iago, 16/11: "ter só um vídeo... a gente dá um parabéns genérico", como a Sensitiva): abertura genérica de 35,0 s
+   ("Parabéns por ter chegado até aqui... O primeiro é o nó da graça que você me pediu...") + a VSL de hoje a partir do LEAD.
+   A graça escolhida no quiz segue nomeando o 1º nó na revelação; a VSL é a mesma pra todas.
+   Player no VTurb: Manifestação › A Novena de 9 palavras › "Quiz BR · VSL única (Padre Elias)" ›
+   "QUIZ BR · VSL ÚNICA · 9 PALAVRAS V4 - 97" (6afb728a26cba800e484f69d), com a configuração do player que ESCALOU no BR
+   ("9 PALAVRAS V4 + GARANTIA ANTECIPADA - 97": 565 mil plays, 7.200 vendas) copiada campo a campo; só o pitch (2015) e o botão
+   dentro do vídeo (2307) andam o tamanho da abertura. Id embaralhado (invertido + base64) como na página que escalou.
+   cta = 1990 − 9,90 + 35,0 − 0,2 = 2014.9 (33:34.9).
+   23/11 (CRO, ok do Iago "1 - faça", troca direta sem dividir tráfego): BOTÃO NO PREÇO. O botão passa a aparecer aos 1931.5
+   (32:11.5), logo depois de "ou uma única contribuição de 97 reais" (a palavra "reais." termina aos 32:11.4, medido palavra a
+   palavra), em vez de 2014.9. Era 1min23s de preço sem botão (saíam 8,7 pontos da audiência). Pra voltar: cta 2014.9 nas 2 linhas.
+   28/11 (Iago, via Backend): VOLTOU pro controle 2014.9 (o botão no preço não ganhou: 2,16% × 2,03% de venda por play; REGISTRO #1).
+   28/11 10h13: um comando velho ("voltar a capa A" com cp do backup de 27/11) desfez isto no ar; reaplicado.
+   Registro e leitura antes x depois: Copy_LowTicket/CRO/REGISTRO.md. */
+var VTURB_CONTA = "MDFkMTA5MmU3ODQ5LTkxZGItNDliNC0zZDg4LWQ0ZjQ3YzJi";
+var VSL_UNICA = {id:"ZDk2ZjQ4NGUwMDhhYmM2MmE4MjdiZmE2", cta:2014.9};
+var VSLS = { dinheiro: VSL_UNICA, casa: VSL_UNICA, filho: VSL_UNICA, saude: VSL_UNICA };
+function k(s){ try{ return atob(s).split('').reverse().join(''); }catch(e){ return ''; } }
+var VSL_PLAYER_ID = "", VSL_PLAYER_SCRIPT = "", VSL_CTA_SEC = 2014.9;
+var CHECKOUT_URL = "https://pay.hub.la/yRGfubabJPtqjsFZnxQC";   // o mesmo da página que escalou (pagina/index.html)
+/* TESTE A/B DA VSL: V4 (a de hoje) x V5 (a nova, cenas animadas) (24/11, pedido do Iago: "um teste a/b pra saber se esse vai converter
+   melhor do que a versão que estamos hoje... no mesmo quiz, igual fizemos no teste de preço da de tarot"). O sorteio é TODO da VTurb:
+   teste "Novena BR quiz · VSL V4 x V5 (24/11)" 6b05ba52f04c70d813ea28f9, 50% / 50%, e a VTurb guarda a escolha 7 dias no navegador.
+   O quiz só embute o código do teste no lugar do player único, e o botão aparece no PREÇO do vídeo que está na tela (V4 aos 1931.5,
+   V5 aos 1750.9: "noventa e sete reais" termina aos 29:10,8). O checkout de R$ 97 é o mesmo nos dois.
+   Encerrar: VSL_AB = "" volta ao player único (V4). Se a V5 vencer: VSL_UNICA = {id:"NzcxMjcxOWZhM2FlYzJjY2IxMGI1MGI2", cta:1750.9}
+   e VSL_CTA_SEC = 1750.9. Vídeo que não está na lista = botão no tempo da V4 (nunca antes do preço). Registro: TESTE-VSL-V4-V5.md. */
+var VSL_AB = "";   // teste 6b05ba52… ENCERRADO 26/11 (V4 venceu; Iago). Pra religar: "OWY4MmFlMzE4ZDA3YzQwZjI1YWI1MGI2"
+var VSLS_AB = [
+  {v:"ZDk2ZjQ4NGUwMDhhYmM2MmE4MjdiZmE2", nome:"V4", cta:2014.9},   // player 6afb728a…f69d (o de hoje)
+  {v:"NzcxMjcxOWZhM2FlYzJjY2IxMGI1MGI2", nome:"V5", cta:1750.9}    // player 6b05b01b…2177 (V5 rev 24/11)
+];
+var AB_ID = k(VSL_AB), AB_ON = !!AB_ID && VSLS_AB.length > 1 && VSLS_AB.every(function(p){ return k(p.v) && p.cta > 0; });
+function urlTeste(){ return 'https://scripts.converteai.net/'+k(VTURB_CONTA)+'/ab-test/'+AB_ID+'/player.js'; }
+/* Qual vídeo ela está vendo. 1º o próprio player: ao montar, a VTurb troca o id dele pra "vid-<vídeo>" (é o vídeo da tela).
+   Antes de montar, a escolha que a VTurb guardou no navegador (é a mesma que ela vai montar). Só vale vídeo que é do teste. */
+function vslDoTeste(){
+  if(!AB_ON) return null;
+  var ids = [], el = document.querySelector('#player vturb-smartplayer'), m = el && /^vid-([0-9a-f]{24})$/.exec(el.id || '');
+  if(m) ids.push(m[1]);
+  else {
+    try{ var c = 'vturb-ab-'+AB_ID, v = localStorage.getItem(c), x = localStorage.getItem(c+'-expires');
+         if(v && !(x && !(parseInt(x, 10) > Date.now()))) ids.push(v); }catch(e){}
+    try{ var mc = document.cookie.match(new RegExp('(?:^|; )vturb-ab-'+AB_ID+'=([0-9a-f]{24})')); if(mc) ids.push(mc[1]); }catch(e){}
+  }
+  for(var a = 0; a < ids.length; a++) for(var b = 0; b < VSLS_AB.length; b++) if(k(VSLS_AB[b].v) === ids[a]) return VSLS_AB[b];
+  return null;
+}
+function ctaSecAtual(){ var p = vslDoTeste(); return p ? p.cta : VSL_CTA_SEC; }
+function nomeVsl(){ var p = vslDoTeste(); return p ? p.nome : (AB_ON ? '?' : 'V4'); }   // vai no tracker do quiz (2ª leitura)
+/* VELOCIDADE: cada vídeo do quiz (540x960, ~460 kbps, ~3 MB) é baixado inteiro em segundo plano 2 etapas antes de ser
+   usado, e toca da memória: abre na hora e não trava. Se ainda não chegou, toca direto da rede (começa a rodar enquanto baixa).
+   Nada pesado sai antes de o pixel registrar a visita (PageView), igual à página que escalou. */
+var ADIANTE = 2;
+var PPM = 160;                   // ritmo da simulação
+/* =========================================================================== */
+
+var DEV = /[?&]dev=1/.test(location.search) || location.protocol === 'file:';
+
+/* O que o Padre fala (modelado fala por fala do quiz PT da Sensitiva; ver FALAS-E-TELAS.md) */
+var FALA = {
+  p1:'Que bom que você veio. Eu sou o Padre Elias. Jesus disse: bem-aventurados os puros de coração. Se você chegou até aqui, é porque Nossa Senhora já viu o seu. Agora eu também preciso conhecer o seu coração, por isso vou te fazer umas perguntas rápidas. As respostas vão aparecer aqui embaixo de mim. É só tocar na que mais combina com você, e eu fico aqui te esperando. Qual dessas frases mais descreve o que você está sentindo esse ano?',
+  p2:'Eu já estou sentindo isso no seu coração. Vamos continuar? Agora pensa nas pessoas da sua casa. Quando você pensa na sua família, qual frase combina mais com o que você sente?',
+  p3:'Eu sei como isso pesa. E Nossa Senhora também sabe. Continua comigo. Me conta uma coisa: se Nossa Senhora desatasse hoje um nó da sua vida, qual você pediria primeiro? Escolhe o que mais representa o momento que você está vivendo.',
+  p4:'Vou levar isso na minha oração. É exatamente esse nó que eu vou pedir pra Nossa Senhora desatar. Você já teve a sensação de olhar ao redor e ver todo mundo avançando, mas sentir que você ainda está travada no mesmo lugar, mesmo rezando tanto? Ela pode te mostrar por que isso se repete.',
+  p5:'Isso não é por acaso, tem uma razão e eu vou te mostrar. Essa é a última pergunta antes da sua revelação. Se Nossa Senhora revelasse hoje o nó que está prendendo a sua vida e te mostrasse o caminho exato pra desatar, você estaria pronta pra seguir esse caminho?',
+  analise:'Então vamos. Eu senti nas suas respostas: o seu coração é puro. Agora Nossa Senhora vai separar, entre todos os nós da sua vida, os nove que estão prendendo você. Você vai tocar nos três que mais apertam o seu coração, e através deles ela vai te mostrar o caminho pra desatar tudo nos próximos nove dias. Prepara o coração. A fita está aberta pra você. Não pensa muito, só sente. Toca em três nós, um de cada vez, na ordem que o seu coração mandar.'
+};
+/* A graça da P3 vira o nome do 1º nó e muda uma frase da revelação (4 versões do vídeo) */
+var GRACA = [
+  {k:'dinheiro', e:'💰', no:'O nó do dinheiro preso',  dor:'É por isso que o dinheiro entra na sua mão e não fica.'},
+  {k:'casa',     e:'🏠', no:'O nó da casa dividida',   dor:'É por isso que a paz entra na sua casa e não fica.'},
+  {k:'filho',    e:'🙏', no:'O nó do filho afastado',  dor:'É por isso que o seu filho continua longe, de você e de Deus.'},
+  {k:'saude',    e:'🌿', no:'O nó da saúde',           dor:'É por isso que a doença insiste em ficar na sua casa.'}
+];
+GRACA.forEach(function(g){
+  FALA['revela_'+g.k] = 'Nossa, espera... esses três nós juntos eu quase nunca vejo. E o primeiro é justo '+g.no.charAt(0).toLowerCase()+g.no.slice(1)+', o da graça que você me pediu. Toca aqui embaixo que eu já te explico.';
+});
+
+var STEPS = [
+  {id:'capa', type:'capa'},
+  {id:'p1', type:'q', key:'sentimento', q:'Qual dessas frases mais descreve o que você está sentindo esse ano?',
+   opts:[['😪','Sinto que a minha vida está travada, mesmo fazendo tudo certo.'],
+         ['😔','Tenho fé, mas sinto que as minhas orações não estão chegando.'],
+         ['🫨','Estou numa decisão importante e não sei qual caminho escolher.'],
+         ['🤔','Sinto que Deus está pra fazer algo grande na minha vida, mas não sei o quê.']]},
+  {id:'p2', type:'q', key:'familia', q:'Qual frase combina mais com o que você sente na sua família?',
+   opts:[['💔','Me doo completamente pelas pessoas, mas quando preciso, estou sozinha.'],
+         ['🙁','Sinto que carrego tudo nas costas enquanto os outros seguem em frente.'],
+         ['😓','Já doei tanto de mim que nem sei mais o que sobrou pra mim mesma.'],
+         ['🥺','Sinto que meu amor, meu esforço e minhas orações nunca são suficientes para ninguém.']]},
+  {id:'p3', type:'q', key:'graca', q:'Se Nossa Senhora desatasse hoje um nó da sua vida, qual você pediria primeiro?',
+   opts:[['💰','Sair das dívidas e ver dinheiro sobrando.'],
+         ['🏠','Ter paz e união dentro da minha casa.'],
+         ['🙏','Ver meu filho de volta, perto de mim e de Deus.'],
+         ['🌿','Ter saúde pra mim e pra minha família.']]},
+  {id:'p4', type:'q', key:'presa', q:'Você sente que está travada no mesmo lugar, mesmo rezando?',
+   opts:[['✅','Sim, me identifico completamente!'],
+         ['🤔','Às vezes, mas acho que é só uma fase.'],
+         ['❔','Tenho esse sentimento, mas não sei explicar de onde vem.']]},
+  {id:'p5', type:'q', key:'pronta', pre:'Última pergunta antes da sua revelação', q:'Você estaria pronta para seguir o caminho que Nossa Senhora mostrar?',
+   opts:[['✅','Sim, estou pronta para receber.'],
+         ['😔','Sim, mas tenho medo de me decepcionar de novo.'],
+         ['🤔','Não sei, depende do que ela mostrar.']]},
+  {id:'analise', type:'analise'},
+  {id:'final', type:'final'}
+];
+
+/* ---------- estado ---------- */
+var A = {}, i = 0, t0 = Date.now(), picks = 0, timers = [], FALTA = {}, falaDone = false;
+var $ = function(id){ return document.getElementById(id); };
+var vid = $('clip'), ui = $('ui'), tapEl = $('tap');
+
+/* ---------- velocidade: pixel primeiro, depois os vídeos baixam adiantados ---------- */
+var pixelOk = false, filaPixel = [], CACHE = {}, baixando = null, naRede = false;
+function quandoPixel(fn){ if(pixelOk) fn(); else filaPixel.push(fn); }
+(function(){
+  function liberar(){ if(pixelOk) return; pixelOk = true; filaPixel.splice(0).forEach(function(f){ try{ f(); }catch(e){} }); adiantar(); }
+  var n = 0, iv = setInterval(function(){ n++;
+    /* fbq.loaded já vem true do snippet; o sinal de que o fbevents.js rodou (e o PageView saiu) é o fbq.callMethod */
+    if((window.fbq && typeof window.fbq.callMethod === 'function') || n > 28){ clearInterval(iv); liberar(); } }, 50);
+  setTimeout(liberar, 1400);   // teto: o quiz nunca espera mais que isso
+})();
+/* os próximos vídeos do caminho dessa pessoa, a partir da etapa atual */
+function proximos(){
+  var seq = ['capa','p1','p2','p3','p4','p5','analise','nosloop'];
+  if(A.gracaIx != null) seq.push('revela_'+graca().k);
+  var cur = STEPS[i] ? STEPS[i].id : 'capa';
+  if(cur==='analise' && vid._id && vid._id.indexOf('revela_')===0) cur = vid._id;
+  else if(cur==='analise' && vid._id==='nosloop') cur = 'nosloop';
+  var pos = seq.indexOf(cur); if(pos < 0) return [];
+  return seq.slice(pos+1, pos+1+ADIANTE);
+}
+function adiantar(){
+  if(!pixelOk || baixando || naRede || !window.fetch || !window.URL || !URL.createObjectURL) return;
+  var falta = proximos().filter(function(id){ return CLIPS[id] && !CACHE[id] && !FALTA[id]; });
+  if(!falta.length) return;
+  var id = falta[0], ctrl = window.AbortController ? new AbortController() : null;
+  var C = {ctrl: ctrl, rec: 0, tot: 0, t0: Date.now(), espera: null};
+  baixando = id; CACHE[id] = C;
+  fetch(CLIPS[id].src, ctrl ? {signal: ctrl.signal} : {})
+    .then(function(r){
+      if(!r.ok) throw new Error(r.status);
+      C.tot = +(r.headers.get('content-length') || 0);
+      if(!r.body || !r.body.getReader) return r.blob();
+      var rd = r.body.getReader(), partes = [];
+      return (function puxa(){ return rd.read().then(function(x){ if(x.done) return new Blob(partes, {type:'video/mp4'}); partes.push(x.value); C.rec += x.value.length; return puxa(); }); })();
+    })
+    .then(function(b){ if(b.type !== 'video/mp4') b = new Blob([b], {type:'video/mp4'}); if(CACHE[id] === C) CACHE[id] = {url: URL.createObjectURL(b)}; })
+    .catch(function(){ if(CACHE[id] === C) CACHE[id] = {falhou: true}; })
+    .then(function(){ baixando = null; if(C.espera){ var f = C.espera; C.espera = null; f(); } adiantar(); });
+}
+/* quanto falta pra um download em andamento terminar (s), pela velocidade medida até agora */
+function falta_s(C){ var dt = (Date.now()-C.t0)/1000, v = C.rec/Math.max(dt, 0.2); return (C.tot && v > 0) ? (C.tot - C.rec)/v : 99; }
+/* o VSL da graça escolhida: o script do player chega antes da tela final */
+function adiantarVsl(){
+  var V = VSLS[graca().k]; if((!AB_ON && (!V || !V.id)) || $('pre-vsl')) return;
+  var l = document.createElement('link'); l.id = 'pre-vsl'; l.rel = 'preload'; l.as = 'script';
+  l.href = AB_ON ? urlTeste() : 'https://scripts.converteai.net/'+k(VTURB_CONTA)+'/players/'+k(V.id)+'/v4/player.js'; document.head.appendChild(l);
+  if(AB_ON){ var l2 = document.createElement('link'); l2.rel = 'preload'; l2.as = 'script'; l2.href = 'https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js'; document.head.appendChild(l2); }   // o teste carrega o player depois de sortear: adiantado como no código da VTurb
+}
+/* a fala simulada aparece escrita sobre a toalha (só enquanto os vídeos não existem) */
+function falaEl(){ var f=$('fala'); if(!f){ ui.innerHTML='<p class="fala" id="fala"></p>'; f=$('fala'); } return f; }
+
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function later(fn,ms){ var t=setTimeout(fn,ms); timers.push(t); return t; }
+function clearTimers(){ timers.forEach(clearTimeout); timers=[]; }
+function graca(){ return GRACA[(A.gracaIx==null?0:A.gracaIx)]; }
+function setBar(){}
+function leave(){ var s=STEPS[i]; qtrack('step_time',{stepIndex:i,stepKey:s.id,stepTitle:(s.q||s.id),durationMs:Math.min(Date.now()-t0,600000)}); }
+
+/* ---------- o Padre falando ---------- */
+function showSim(on){ vid.classList.toggle('hide',on); $('simtag').classList.toggle('hide', !(on&&DEV)); }
+function chunks(text){ var w=text.split(/\s+/), out=[], cur=[]; w.forEach(function(x){ cur.push(x); if(cur.length>=6 || (/[.?!:,]$/.test(x) && cur.length>=3)){ out.push(cur); cur=[]; } }); if(cur.length) out.push(cur); return out; }
+
+/* toca um clipe; onFala = quando o Padre termina de falar */
+function play(id, onFala, esperou){
+  clearTimers(); falaDone=false; tapEl.classList.add('hide'); vid.onended=null; vid.ontimeupdate=null; vid.onerror=null;
+  var c = CLIPS[id] || {}, fala = FALA[id] || '';
+  function done(){ if(falaDone) return; falaDone=true; onFala && onFala(); }
+  if(c.src && !FALTA[id]){
+    showSim(false);
+    var C = CACHE[id], doCache = !!(C && C.url), prev = vid._id;
+    if(C && C.ctrl && !doCache){
+      /* quase chegando (menos de 0,8 s, o que a rede levaria pra começar)? espera e toca da memória; senão solta a banda e toca da rede */
+      if(!esperou && falta_s(C) <= 0.8){
+        var foi = false, segue = function(){ if(foi) return; foi = true; C.espera = null; play(id, onFala, true); };
+        C.espera = segue; later(segue, 1200); return;
+      }
+      if(CACHE[id] === C){ try{ C.ctrl.abort(); }catch(e){} }
+    }
+    vid.onerror = function(){
+      if(doCache){ CACHE[id] = {falhou:true}; play(id, onFala); return; }   // a cópia da memória falhou: tenta a rede
+      FALTA[id]=true; play(id, onFala);
+    };
+    vid.preload = 'auto';
+    vid.src = doCache ? C.url : c.src; vid._id = id; vid.muted = !!c.mudo; vid.loop = !!c.loop;
+    /* o vídeo anterior já foi visto: libera a memória */
+    if(prev && prev !== id && CACHE[prev] && CACHE[prev].url){ try{ URL.revokeObjectURL(CACHE[prev].url); }catch(e){} CACHE[prev] = {usado:true}; }
+    if(!doCache){ CACHE[id] = {usado:true}; naRede = true;
+      /* tocando da rede: o próximo só começa a baixar quando ESTE já tem 20 s guardados à frente (ou chegou inteiro):
+         não divide a banda com o vídeo que a pessoa está vendo, então ele não trava */
+      var solta = function(){ if(!naRede || vid._id !== id) return; naRede = false; vid.removeEventListener('progress', olha); vid.removeEventListener('timeupdate', olha); adiantar(); };
+      var olha = function(){ try{ var b = vid.buffered; if(!b.length || !vid.duration) return; var fim = b.end(b.length-1);
+        if(fim >= vid.duration - 0.5 || fim - vid.currentTime >= 20) solta(); }catch(e){} };
+      vid.addEventListener('progress', olha); vid.addEventListener('timeupdate', olha); setTimeout(function(){ if(vid._id === id) solta(); }, 30000);
+    } else { naRede = false; }
+    setTimeout(adiantar, 0);
+    var pr = vid.play();
+    if(pr && pr.catch) pr.catch(function(e){ if(FALTA[id] || !e || e.name!=='NotAllowedError') return; vid.muted=true; vid.play().catch(function(){}); tapEl.classList.remove('hide'); });
+    if(!fala){ done(); return; }
+    var ate = c.ate || 0, mostra = (c.mostra != null ? c.mostra : ate);   // mostra = hora das respostas; ate = fim da fala
+    vid.ontimeupdate = function(){ if(mostra && vid.currentTime >= mostra) done(); };
+    vid.onended = function(){ done(); if(ate){ try{ vid.currentTime = ate + 0.3; vid.play(); }catch(e){} } };   // segue "esperando"
+    later(done, ((mostra||25)+2)*1000);   // nunca deixar a pessoa presa
+  } else {
+    showSim(true); try{ vid.pause(); }catch(e){}
+    if(!fala){ done(); return; }
+    var acc = [];
+    var cs = chunks(fala), ms = 60000/PPM, t = 0, total = fala.split(/\s+/).length*ms;
+    cs.forEach(function(ch){ later(function(){ acc.push(ch.join(' ')); falaEl().innerHTML = '“'+esc(acc.join(' '))+'”' + (DEV?'<small>simulação: no ar, o Padre fala isso em vídeo</small>':''); }, t); t += ch.length*ms; });
+    later(done, total+250);
+  }
+}
+tapEl.onclick = function(){ vid.muted=false; tapEl.classList.add('hide'); try{ vid.currentTime=0; vid.play(); }catch(e){} };
+
+/* ---------- telas ---------- */
+function go(delay){
+  if(SEM_LEAVE){ SEM_LEAVE = false; } else { leave(); }
+  i++; var s = STEPS[i];
+  salvaProg();   // 20/11: guarda a etapa e as respostas
+  if(i>=1){ var st=$('still'); if(st && st.getAttribute('src')!=='videos/cena.jpg') st.src='videos/cena.jpg'; }   // fora da capa, o fundo de reserva é o Padre sentado (não apontando)
+  if(s.type==='q' || s.type==='analise') play(s.id, function(){ showUi(); });   // dentro do toque: destrava o som
+  setTimeout(render, delay||0);
+}
+
+function render(){
+  setBar(); t0 = Date.now(); var s = STEPS[i];
+  qtrack('step',{stepIndex:i,stepKey:s.id,stepTitle:(s.q||s.id)});
+  ui.className = 'ui'; ui.innerHTML = '';
+
+  if(s.type==='capa'){
+    quandoPixel(function(){ if(STEPS[i].type==='capa') play('capa'); });   // a foto da capa pinta na hora; o vídeo mudo entra depois do PageView
+    ui.classList.add('na-capa'); ui.innerHTML = RETOMAR ? htmlRetomar() : htmlCapa();
+  }
+  if(s.type==='final'){ renderFinal(); }
+  if(s.type==='analise' && !falaDone) showLoad();
+  if(falaDone && (s.type==='q'||s.type==='analise')) showUi();
+}
+
+function showUi(){
+  var s = STEPS[i], h = '';
+  if(s.type==='q'){ ui.innerHTML = '<div class="fade">'+htmlPergunta(s)+'</div>'; }
+  if(s.type==='analise'){ showNos(); }
+  descer();
+}
+function htmlCapa(){
+  return '<div class="fade"><p class="kicker">Nossa Senhora só revela os nós pra quem tem o coração puro.</p>'
+    + '<h1>Descubra gratuitamente o que ela vai revelar sobre a sua vida!</h1>'
+    + '<p class="sub">Em 2 minutos, você descobre o nó exato que está <b>prendendo a sua vida</b>.</p>'
+    + '<button class="btn pulse" onclick="start()">CLIQUE AQUI E FAÇA SUA REVELAÇÃO GRATUITA!</button></div>';
+}
+function htmlPergunta(s){
+  var h = '';
+  if(s.pre) h += '<p class="pre">'+esc(s.pre)+'</p>';
+  h += '<h2>'+esc(s.q)+'</h2><div class="opts">';
+  s.opts.forEach(function(o,ix){ h += '<button class="opt" onclick="pick('+ix+',this)"><span class="e">'+o[0]+'</span><span>'+esc(o[1])+'</span></button>'; });
+  h += '</div>';
+  if(s.id==='p1') h += '<p class="som">🔊 Ligue o som: o Padre Elias vai falar com você</p>';   // só na 1ª pergunta
+  return h;
+}
+function htmlNos(){
+  var h = '<h2>Toca em 3 nós, um de cada vez</h2><p class="conta">Toque nos nós: <b id="cnt">0 de 3</b></p><div class="nos" id="nos">';
+  for(var n=0;n<9;n++) h += '<button class="no" style="animation-delay:'+(n*0.05)+'s" id="n'+n+'" onclick="soltar('+n+')" aria-label="Nó '+(n+1)+'"><span class="glow"></span>'+knotSVG()+'</button>';
+  return h + '</div>';
+}
+function htmlRevela(g){
+  return '<div class="rev">'
+    + '<div class="ri"><span class="rn">1</span><b>'+g.e+' '+esc(g.no)+'</b></div>'
+    + '<div class="ri"><span class="rn">2</span><b>🪢 O nó do peso</b></div>'
+    + '<div class="ri lock"><span class="rn">3</span><b>🔒 O nó mais apertado</b></div></div>'
+    + '<button class="btn pulse" onclick="toFinal()">⭐ VER A MINHA REVELAÇÃO AGORA</button>';
+}
+
+/* ---------- CABER NA TELA DO CELULAR (rosto do Padre + pergunta + todas as respostas, sem rolar) ----------
+   Mede a maior tela do quiz na largura deste celular e decide UMA vez (o Padre não muda de tamanho entre as etapas):
+   1) cabe com a pergunta sobre a toalha (66% da cena)? fica assim;
+   2) senão a pergunta sobe até o meio do peito (50%), com degradê escuro por trás;
+   3) senão (tela muito baixa) a cena encolhe um pouco, centralizada (até 62%). */
+function medirConteudo(){
+  var m = document.createElement('div'); m.className = 'ui';
+  m.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden;padding-top:0;min-height:0;pointer-events:none';
+  $('app').appendChild(m);
+  var alt = function(h){ m.innerHTML = '<div>'+h+'</div>'; return m.offsetHeight; }, hs = [];
+  STEPS.forEach(function(s){ if(s.type==='q') hs.push(alt(htmlPergunta(s))); });
+  hs.push(alt(htmlNos())); hs.push(alt(htmlRevela(GRACA[2]))); hs.push(alt('<h2>Analisando as suas respostas…</h2><div class="load"><div class="track"><i></i></div><div class="row"><span>x</span></div></div>'));
+  var capa = alt(htmlCapa()); m.parentNode.removeChild(m);
+  return {max: Math.max.apply(null, hs), capa: capa};
+}
+function layout(){
+  try{
+    var app = $('app'), W = Math.min(window.innerWidth || 390, 480), vh = (window.innerHeight || 700) - 8, S = W*16/9;   // 8 px de folga
+    var c = medirConteudo(), H = c.max, F0 = 0.66, FMIN = 0.50, s = 1, f;
+    if(F0*S + H <= vh) f = F0;
+    else if(FMIN*S + H <= vh) f = (vh - H)/S;
+    else { f = FMIN; s = Math.max(0.62, (vh - H)/(FMIN*S)); }
+    var top = Math.round(f*S*s), topCapa = Math.round(Math.max(top, Math.min(F0*S*s, vh - c.capa)));
+    app.style.setProperty('--sw', (s*100).toFixed(2)+'%');
+    app.style.setProperty('--top', top+'px'); app.style.setProperty('--top-capa', topCapa+'px');
+    app.classList.toggle('encolhe', s < 0.999); app.classList.toggle('sobre-peito', f < 0.62);
+    app.classList.toggle('capa-alta', topCapa < F0*S*s - 4);
+  }catch(e){}
+}
+var _lt; window.addEventListener('resize', function(){ clearTimeout(_lt); _lt = setTimeout(layout, 120); });
+window.addEventListener('orientationchange', function(){ setTimeout(layout, 300); });
+try{ document.fonts && document.fonts.ready.then(layout); }catch(e){}
+
+/* reserva: se mesmo assim não couber, desce a tela até as respostas */
+function descer(){ try{ var r=ui.getBoundingClientRect(); if(r.bottom > innerHeight + 4) setTimeout(function(){ window.scrollTo({top: document.documentElement.scrollHeight, behavior:'smooth'}); }, 350); }catch(e){} }
+
+function start(){ if(!window._qtStarted){ window._qtStarted=true; qtrack('quiz_start'); } go(0); }
+
+function pick(ix,el){
+  var s = STEPS[i]; A[s.key] = s.opts[ix][1]; if(s.key==='graca') A.gracaIx = ix;
+  el.classList.add('sel');
+  qtrack('answer',{stepIndex:i,stepKey:s.id,stepTitle:s.q,answer:A[s.key].slice(0,160)});
+  go(250);
+}
+
+/* Análise: a barra corre enquanto ele fala; os nós aparecem quando ele termina */
+function showLoad(){
+  ui.innerHTML = '<div class="fade"><h2>Analisando as suas respostas…</h2><div class="load"><div class="track"><i id="lp"></i></div><div class="row"><span>Lendo o seu coração</span><b id="lpt">0%</b></div></div><p class="fala" id="fala" style="margin-top:14px"></p></div>';
+  var c = CLIPS.analise, total = (c && c.ate && !FALTA.analise ? c.ate : FALA.analise.split(/\s+/).length*60/PPM) * 1000 * 0.7, st = Date.now();
+  (function tk(){ var lp=$('lp'); if(!lp) return; var k=Math.min(1,(Date.now()-st)/total); lp.style.width=(k*100)+'%'; $('lpt').textContent=Math.round(k*100)+'%'; if(k<1) setTimeout(tk,120); })();
+}
+function knotSVG(){
+  return '<svg viewBox="0 0 100 80" aria-hidden="true"><g class="tied">'
+   + '<path d="M2,48 C18,36 28,56 40,44" fill="none" stroke="#f4f1ea" stroke-width="8" stroke-linecap="round"/>'
+   + '<path d="M60,44 C72,56 82,36 98,48" fill="none" stroke="#f4f1ea" stroke-width="8" stroke-linecap="round"/>'
+   + '<path d="M40,44 C30,22 56,14 62,30 C68,46 44,56 38,42 C34,32 52,26 60,44" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+   + '</g><g class="loose"><path d="M2,42 C25,34 40,48 50,40 C60,32 75,46 98,38" fill="none" stroke="#fff7dc" stroke-width="8" stroke-linecap="round"/></g></svg>';
+}
+function showNos(){
+  picks = 0;
+  play('nosloop');
+  adiantarVsl();
+  ui.innerHTML = '<div class="fade">'+htmlNos()+'</div><p class="fala" id="fala" style="margin-top:10px;min-height:0"></p>';
+}
+function soltar(ix){
+  var el = $('n'+ix); if(picks>=3 || el.classList.contains('solto')) return;
+  var g = graca(), nome = picks===0 ? g.e+' '+g.no : (picks===1 ? '🪢 O nó do peso' : '🔒 O nó mais apertado');
+  el.classList.add('solto');
+  el.insertAdjacentHTML('beforeend','<span class="num">'+(picks+1)+'</span><span class="nome">'+esc(nome)+'</span>');
+  picks++; $('cnt').textContent = picks+' de 3';
+  try{ if(navigator.vibrate) navigator.vibrate(30); }catch(e){}
+  qtrack('answer',{stepIndex:i,stepKey:'no'+picks,stepTitle:'Nó '+picks,answer:'posição '+(ix+1)});
+  if(picks===3){
+    document.querySelectorAll('.no:not(.solto)').forEach(function(c){ c.classList.add('off'); });
+    play('revela_'+g.k, showRevela);   // o 3º toque já dispara a fala (som liberado pelo toque)
+  }
+}
+function showRevela(){
+  ui.innerHTML = '<div class="fade">'+htmlRevela(graca())+'</div>';
+}
+function toFinal(){ try{ vid.pause(); }catch(e){} clearTimers(); go(0); }
+
+function renderFinal(){
+  try{ vid.pause(); }catch(e){}
+  $('scene').classList.add('hide'); ui.innerHTML=''; ui.classList.add('hide');
+  var V = VSLS[graca().k] || {}; VSL_PLAYER_ID = k(V.id || ''); if(V.cta) VSL_CTA_SEC = V.cta;
+  VSL_PLAYER_SCRIPT = VSL_PLAYER_ID ? 'https://scripts.converteai.net/'+k(VTURB_CONTA)+'/players/'+VSL_PLAYER_ID+'/v4/player.js' : '';
+  if(AB_ON) VSL_PLAYER_SCRIPT = urlTeste();   // teste V4 x V5: a VTurb sorteia qual dos 2 players entra
+  /* a headline da página da VSL que vendeu ("Ouça estas 9 palavras antes de dormir e acorde com o nó do dinheiro desatado"),
+     no formato da tela final do tarô ("Sua Revelação Final: ...") e com o nó da graça que ELA pediu na P3 */
+  var ALVO = {dinheiro:'o nó do dinheiro', casa:'o nó da sua casa', filho:'o nó do seu filho', saude:'o nó da sua saúde'};
+  var head = '<p class="headfinal"><b>Sua revelação final:</b> ouça estas 9 palavras antes de dormir e acorde com <em>'+esc(ALVO[graca().k]||'o seu nó')+'</em> desatado!</p>';
+  var h = '<div class="final" id="final">';
+  if(VSL_PLAYER_ID){
+    /* VSL é 4:5 (576x720): o espaço já nasce com a altura certa, a tela não pula quando o player chega */
+    h += '<div class="vplayer" id="player"><div class="vturb-player-placeholder" style="position:relative;width:100%;padding:125% 0 0;z-index:0;background-color:#000"></div></div>';
+  } else {
+    h += '<div class="vslph"><div class="ph"><b>[ Aqui entra a VSL da graça "'+esc(graca().no)+'" (VTurb) ]</b></div></div>';
+  }
+  h += head;
+  if(DEV) h += '<p class="note">(No ar, o botão abaixo só aparece no minuto do pitch: '+Math.floor(VSL_CTA_SEC/60)+':'+String((VSL_CTA_SEC%60).toFixed(1)).padStart(4,'0')+'.)</p>';
+  h += '</div>';
+  $('app').insertAdjacentHTML('beforeend', h);
+  try{ window.scrollTo(0,0); }catch(e){}   // a VSL abre no topo da tela
+  /* o MESMO botão que existe desde o carregamento (href já decorado pela UTMify) desce pra baixo da VSL */
+  var f = $('final'), b = $('cta'), sub = $('ctasub'); f.appendChild(b); f.appendChild(sub);
+  if(DEV){ trocaHeadlinePeloBotao(); b.classList.remove('hide'); sub.classList.remove('hide'); }
+  qtrack('lead_step');
+  var pv = lerProg(); salvaProg({vsl:true});
+  if(pv && pv.cta) revealCta();   // voltou depois do pitch: o botão do checkout já aparece
+  if(VSL_PLAYER_ID){ loadVturb(); watchVsl(); }
+}
+
+/* VTurb: monta o player em memória (o id não fica escrito no HTML), como na página que escalou */
+function loadVturb(){
+  if(!VSL_PLAYER_SCRIPT || $('vturb-js')) return;
+  var box = $('player'), el = document.createElement('vturb-smartplayer');
+  el.id = AB_ON ? 'ab-'+AB_ID : 'vid-'+VSL_PLAYER_ID; el.style.cssText = 'display:block;width:100%';   // no teste, o elemento tem que existir com o id do teste ANTES do script
+  el.innerHTML = '<div class="vturb-player-placeholder" style="position:relative;width:100%;padding:125% 0 0;z-index:0;background-color:#000"></div>';
+  box.innerHTML = ''; box.appendChild(el);
+  var sc = document.createElement('script'); sc.id = 'vturb-js'; sc.src = VSL_PLAYER_SCRIPT; sc.async = true; document.head.appendChild(sc);
+}
+/* pedido do Iago (17/11): quando o botão aparece, a headline some e o botão fica no lugar dela (não ocupa espaço a mais embaixo da VSL) */
+function trocaHeadlinePeloBotao(){ var hf = document.querySelector('.headfinal'); if(hf) hf.classList.add('hide'); }
+function revealCta(){ var b=$('cta'); if(b && b.classList.contains('hide')){ trocaHeadlinePeloBotao(); b.classList.remove('hide'); $('ctasub').classList.remove('hide'); qtrack('cta_shown', {answer: nomeVsl()}); salvaProg({cta:true}); } }
+/* BOTÃO SINCRONIZADO COM O TEMPO DO VÍDEO, NUNCA COM O TEMPO DE PÁGINA (igual à página que escalou):
+   se a pessoa deixa o vídeo parado, ele não avança e o botão não aparece. */
+function videoTime(inst){ try{ inst = inst || (window.smartplayer && smartplayer.instances && smartplayer.instances[smartplayer.instances.length-1]); if(!inst) return null;
+  var t = (inst.video && inst.video.currentTime) || inst.currentTime || (inst.instance && inst.instance.currentTime); return typeof t === 'number' ? t : null; }catch(e){ return null; } }
+function watchVsl(){
+  var hooked = false, tries = 0;
+  var iv = setInterval(function(){
+    tries++;
+    var sp = window.smartplayer;
+    if(sp && sp.instances && sp.instances.length){
+      var inst = sp.instances[sp.instances.length-1];
+      if(inst && typeof inst.on === 'function' && !hooked){
+        hooked = true;
+        var chk = function(){ var t = videoTime(inst); if(t != null && t >= ctaSecAtual()) revealCta(); };
+        try{ inst.on('timeupdate', chk); }catch(e){}
+        try{ inst.on('ended', revealCta); }catch(e){}
+        clearInterval(iv);
+        /* reserva: confere o tempo do vídeo a cada 2 s (continua sendo o tempo do VÍDEO, nunca o da página) */
+        var pl = setInterval(function(){ if(!$('cta').classList.contains('hide')){ clearInterval(pl); return; } chk(); }, 2000);
+      }
+    }
+    if(tries > 300) clearInterval(iv);   // ~2 min procurando o player; NUNCA revela por timer de página
+  }, 400);
+}
+$('cta').href = CHECKOUT_URL || '#';
+$('cta').addEventListener('click', function(e){ if($('cta').getAttribute('href')==='#'){ e.preventDefault(); return; } qtrack('checkout_click', {answer: nomeVsl()}); });
+/* copiar fica mais difícil (o mesmo da página que escalou): sem botão direito, sem arrastar, sem Ctrl+S/U e F12. Quem só assiste não nota. */
+if(!DEV){
+  document.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  document.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  document.addEventListener('keydown', function(e){ var c=(e.key||'').toUpperCase();
+    if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(c==='S'||c==='U'||(e.shiftKey&&(c==='I'||c==='J'||c==='C'))))) e.preventDefault(); });
+}
+
+/* ---------- PROGRESSO GUARDADO (Iago 20/11: "guarde o progresso") ----------
+   Quem volta pelo anúncio, atualiza a página ou tem a aba fechada pelo celular continua de onde parou, por 24 h.
+   Se o navegador bloquear o localStorage, segue como antes (tudo em try/catch). */
+var PROG_KEY = 'qz_prog_' + ((window.QUIZ_TRACK && QUIZ_TRACK.quizId) || 'quiz'), PROG_TTL = 24*3600*1000;
+var RETOMAR = null, SEM_LEAVE = false;
+function lerProg(){ try{ var p = JSON.parse(localStorage.getItem(PROG_KEY) || 'null'); if(!p || !p.t || Date.now() - p.t > PROG_TTL) return null; return p; }catch(e){ return null; } }
+function salvaProg(extra){ try{ var p = lerProg() || {}; p.t = Date.now(); p.i = i; p.A = A; if(extra) for(var k in extra) p[k] = extra[k]; localStorage.setItem(PROG_KEY, JSON.stringify(p)); }catch(e){} }
+function htmlRetomar(){
+  var s = STEPS[RETOMAR] || {}, nq = 0, pos = 0;
+  STEPS.forEach(function(x, ix){ if(x.type==='q'){ nq++; if(ix <= RETOMAR) pos = nq; } });
+  var onde = s.type==='q' ? ('Você parou na pergunta '+pos+' de '+nq+'.') : 'Você parou na escolha dos nós.';
+  return '<div class="fade"><h1>A sua revelação ficou guardada.</h1>'
+    + '<p class="sub">'+onde+' É só continuar de onde parou.</p>'
+    + '<button class="btn pulse" onclick="retomar()">CONTINUAR MINHA REVELAÇÃO</button></div>';
+}
+/* o toque no botão é o gesto que destrava o vídeo com som; volta na etapa onde ela estava, com as respostas de antes */
+function retomar(){
+  var alvo = RETOMAR; RETOMAR = null;
+  if(!alvo){ start(); return; }
+  leave(); window._qtStarted = true;
+  qtrack('retomou', {stepIndex: alvo, stepKey: STEPS[alvo].id, onde: 'meio'});
+  i = alvo - 1; SEM_LEAVE = true; go(0);
+}
+
+/* ATALHO DE TESTE (só pra conferir a tela final): ?teste=final cai direto na VSL, igual o lead vê, sem pixel e sem tracker.
+   &no=casa | filho | saude troca o nó da headline (sem &no = dinheiro). */
+if(/[?&]teste=final/.test(location.search)){
+  var mNo = location.search.match(/[?&]no=(\w+)/);
+  GRACA.forEach(function(g,ix){ if(mNo && g.k===mNo[1]) A.gracaIx = ix; });
+  if(A.gracaIx == null) A.gracaIx = 0;
+  i = STEPS.length-1;
+}
+/* a partida: quem já tinha progresso nas últimas 24 h continua (o atalho ?teste= ignora o progresso) */
+var RET = /[?&]teste=/.test(location.search) ? null : lerProg(), RETOMOU = '';
+if(RET && i === 0){
+  if(RET.A) A = RET.A;
+  if(RET.vsl){ i = STEPS.length-1; RETOMOU = 'vsl'; }
+  else if(RET.i > 0 && RET.i < STEPS.length-1){ RETOMAR = RET.i; }
+}
+layout();
+render();
+if(RETOMOU === 'vsl') qtrack('retomou', {stepKey: 'final', onde: 'vsl'});
+</script>
+</body>
+</html>
