@@ -1,21 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>/* rastreio do dono original removido: funcoes vazias para o resto da pagina funcionar */
+window.fbq=function(){};window.fbq.callMethod=function(){};window._fbq=window.fbq;
+window.ttq={page:function(){},track:function(){},identify:function(){},load:function(){},instance:function(){return window.ttq;}};
+window.qtrack=function(){};</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;t.fetchPriority='high';
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-var PIXEL_ID = '1560440145336143';   // o mesmo pixel do funil BR
-if(PIXEL_ID && !/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ fbq('init', PIXEL_ID); fbq('track', 'PageView'); }
-</script>
 <title>O seu Anjo da Guarda · Padre Elias</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
@@ -39,16 +31,8 @@ if(PIXEL_ID && !/[?&](dev=1|teste=)/.test(location.search) && location.protocol!
     "Agora não" no downsell: vai direto pro acesso da Novena.
   Atalhos de conferência (sem pixel, sem rastreador): ?teste=1 · &previa=1 (sem esperar o vídeo) · &tela=B|C|D · &d=03-15 · &nome=Maria · &limpar=1
 -->
-<script>window.QUIZ_TRACK={quizId:'upsell-anjo-novena-br',endpoint:'https://quiz-tracker-ashy.vercel.app/api/track'};</script>
-<script>
-(function(){var C=window.QUIZ_TRACK||{};var dev=/[?&](dev=1|teste=)/.test(location.search)||location.protocol==='file:';
-if(dev||!C.endpoint||!C.quizId){window.qtrack=function(){};return;}
-var sid,utm={},now=Date.now(),WIN=1800000;
-try{var st=localStorage.getItem('qt_sid'),sts=parseInt(localStorage.getItem('qt_sid_ts')||'0',10);if(st&&(now-sts)<WIN){sid=st;utm=JSON.parse(localStorage.getItem('qt_utm')||'{}');}}catch(e){}
-if(!sid){sid='s_'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8);try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=q.get(k);if(v)utm[k]=String(v).slice(0,120);});}catch(e){}}
-try{localStorage.setItem('qt_sid',sid);localStorage.setItem('qt_sid_ts',String(now));localStorage.setItem('qt_utm',JSON.stringify(utm));}catch(e){}
-window.qtrack=function(ev,pr){try{var p={quizId:C.quizId,sessionId:sid,event:ev,ts:Date.now(),ua:(navigator.userAgent||'').slice(0,200)};for(var k in utm)p[k]=utm[k];if(pr)for(var x in pr)p[x]=pr[x];var b=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon)navigator.sendBeacon(C.endpoint,b);else fetch(C.endpoint,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}});}catch(e){}};})();
-</script>
+
+
 <style>
 :root{ --bg:#120c08; --bg2:#1d140d; --vela:#f3c86b; --gold:#d9b45a; --gold2:#a5842f; --ink:#f6efe2; --muted:#d3c6b0; --papel:#f4ead6; --tinta:#2b2a5c;
   --green:#1f9d55; --green2:#17803f; }
@@ -454,39 +438,6 @@ if(!TESTE){
   document.addEventListener('dragstart', function(e){ e.preventDefault(); });
 }
 </script>
-<script>
-/* 28/11 MEDIDOR (Backend, aprovado pelo Iago: só medir; a cliente não vê nada diferente).
-   Grava no quiz-tracker: abriu (quiz_start), tempo ATIVO na página (etapas 10-17), % do vídeo (etapas 30-34), viu o botão de
-   comprar (40), viu o "Agora não" (41), clicou em comprar (etapa 50 + checkout_click) e em "Agora não" (etapa 51 + recusa).
-   No banco ficam event, step_index, step_title, answer (qual botão) e duration_ms (ms desde que abriu). ?teste=1 não grava. */
-(function(){
-  if(!window.qtrack) return;
-  var t0=Date.now(), feito={};
-  function etapa(i,t,ev,extra){ if(feito[i]) return; feito[i]=1; var p={stepIndex:i,stepTitle:t,durationMs:Date.now()-t0}; if(extra) p.answer=extra; qtrack(ev||'step',p); }
-  qtrack('quiz_start',{stepIndex:0,stepTitle:'abriu a página',durationMs:0});
-  var ativo=0, MARCOS=[15,30,60,120,180,300,480,600];
-  var it=setInterval(function(){ if(document.visibilityState==='hidden') return; ativo++;
-    MARCOS.forEach(function(s,k){ if(ativo===s) etapa(10+k,'na página '+(s<60?s+' s':(s/60)+' min')); });
-    if(ativo>600) clearInterval(it); },1000);
-  function olhar(sels,i,t){ var els=[]; sels.forEach(function(s){ Array.prototype.forEach.call(document.querySelectorAll(s),function(e){els.push(e);}); });
-    if(!els.length||!('IntersectionObserver' in window)) return;
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.target.offsetParent!==null){ etapa(i,t,'step',e.target.id||e.target.className); io.disconnect(); } }); },{threshold:0.5});
-    els.forEach(function(e){ io.observe(e); }); }
-  olhar(['#cta67','#cta37'],40,'viu o botão de comprar');
-  olhar(['#nao67','#nao37'],41,'viu o Agora não');
-  var EVENTOS=false;   // false no Anjo: ele já manda checkout_click e recusa por conta própria
-  document.addEventListener('click',function(ev){ var a=ev.target&&ev.target.closest&&ev.target.closest('#cta67,#cta37'); if(a){ if(EVENTOS&&!feito[50]) qtrack('checkout_click',{answer:a.id||'cta',durationMs:Date.now()-t0}); etapa(50,'clicou em comprar','step',a.id||'cta'); }
-    var n=ev.target&&ev.target.closest&&ev.target.closest('#nao67,#nao37'); if(n){ if(EVENTOS&&!feito[51]) qtrack('recusa',{answer:n.id||'nao',durationMs:Date.now()-t0}); etapa(51,'clicou em Agora não','step',n.id||'nao'); } },true);
-  if(true){
-    var PCT=[10,25,50,75,90], tent=0;
-    var iv=setInterval(function(){ tent++; var sp=window.smartplayer;
-      if(sp&&sp.instances&&sp.instances.length){ var inst=sp.instances[sp.instances.length-1];
-        if(inst&&typeof inst.on==='function'){ clearInterval(iv);
-          try{ inst.on('timeupdate',function(){ try{ var v=inst.video||{}, d=v.duration||0, c=v.currentTime||inst.currentTime||0; if(!d) return;
-            PCT.forEach(function(p,k){ if(c/d*100>=p) etapa(30+k,'vídeo '+p+'%','step','s='+Math.round(c)); }); }catch(e){} }); }catch(e){} } }
-      if(tent>300) clearInterval(iv); },400);
-  }
-})();
-</script>
+
 </body>
 </html>

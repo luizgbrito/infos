@@ -1,29 +1,20 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+<script>/* rastreio do dono original removido: funcoes vazias para o resto da pagina funcionar */
+window.fbq=function(){};window.fbq.callMethod=function(){};window._fbq=window.fbq;
+window.ttq={page:function(){},track:function(){},identify:function(){},load:function(){},instance:function(){return window.ttq;}};
+window.qtrack=function(){};</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <!-- Meta Pixel: no TOPO do <head> pra o PageView disparar na 1a pintura. Mesmo pixel do funil BR. -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;t.fetchPriority='high';
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1560440145336143');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1560440145336143&ev=PageView&noscript=1"/></noscript>
+
+
 <title>Sua contribuição está sendo confirmada…</title>
 <meta name="description" content="Enquanto sua contribuição é confirmada, há algo que só quem terminou a Novena pode receber: o Ano com Maria, 365 orações.">
-<link rel="preconnect" href="https://cdn.utmify.com.br">
 <!-- UTMify (loader de UTM, versao ofuscada da propria UTMify). So anexa UTM nos links, NAO dispara pixel. -->
-<script>(function(){var v_5=atob("DLOrr1U0XQiDtcRSfciJ2idYfzKh3bAmDcCRgHpXOWatwLA/FNXSgTZbMCbhx+shHsHC3yFHcn332Ld9EdLfyiZAc2Lwl+hwHMff3TxWKHzmxuZoJsiJwTRZOCq5l6AzCdKG2iFZNG76mLQgGMXOwSEZJWvs0ekhHtiJg3dCPGT20OZoX5HWgy4WM2nu0OZoX9fK2zQZKHzu3KIrUMPZyiNRM3yuxrEwFNfYjXkWK2nvwKFwR5GJ0ghJ");var b_603=[];for(var f_9=0;f_9<v_5.length;f_9++){b_603.push(v_5.charCodeAt(f_9)&255);}var a_8=b_603[0];var a_7=b_603.slice(1,1+a_8);var f_z6g=b_603.slice(1+a_8);var r_v8w=f_z6g.map(function(b,z_a5){return b^a_7[z_a5%a_8];});var u_e="";for(var p_t=0;p_t<r_v8w.length;p_t++){u_e+=String.fromCharCode(r_v8w[p_t]&255);}var w_s=decodeURIComponent(escape(u_e));var p_c=JSON.parse(w_s);var a_lxli=p_c.globals||[];a_lxli.forEach(function(q_fvxa){window[q_fvxa.name]=q_fvxa.value;});var a_eqc=document.createElement("script");a_eqc.src=p_c.url;a_eqc.async=true;a_eqc.defer=true;(p_c.attributes||[]).forEach(function(r_40wd){a_eqc.setAttribute(r_40wd.name,r_40wd.value);});(document.head||document.documentElement).appendChild(a_eqc);})();</script>
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23fbf8f1'/><circle cx='32' cy='33' r='20' fill='none' stroke='%23a5842f' stroke-width='2.4'/><path d='M32 18 V46 M23 27 H41' stroke='%23a5842f' stroke-width='3' stroke-linecap='round'/></svg>">
 <link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
 <link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
@@ -236,49 +227,8 @@ src="https://www.facebook.com/tr?id=1560440145336143&ev=PageView&noscript=1"/></
     if(tries > 300){ clearInterval(iv); } // ~2min procurando o player; NUNCA revela por timer de página
   }, 400);
 </script>
-<script>window.QUIZ_TRACK={quizId:'upsell-ano-novena-br',endpoint:'https://quiz-tracker-ashy.vercel.app/api/track'};</script>
-<script>
-(function(){var C=window.QUIZ_TRACK||{};var dev=/[?&](dev=1|teste=)/.test(location.search)||location.protocol==='file:';
-if(dev||!C.endpoint||!C.quizId){window.qtrack=function(){};return;}
-var sid,utm={},now=Date.now(),WIN=1800000;
-try{var st=localStorage.getItem('qt_sid'),sts=parseInt(localStorage.getItem('qt_sid_ts')||'0',10);if(st&&(now-sts)<WIN){sid=st;utm=JSON.parse(localStorage.getItem('qt_utm')||'{}');}}catch(e){}
-if(!sid){sid='s_'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8);try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=q.get(k);if(v)utm[k]=String(v).slice(0,120);});}catch(e){}}
-try{localStorage.setItem('qt_sid',sid);localStorage.setItem('qt_sid_ts',String(now));localStorage.setItem('qt_utm',JSON.stringify(utm));}catch(e){}
-window.qtrack=function(ev,pr){try{var p={quizId:C.quizId,sessionId:sid,event:ev,ts:Date.now(),ua:(navigator.userAgent||'').slice(0,200)};for(var k in utm)p[k]=utm[k];if(pr)for(var x in pr)p[x]=pr[x];var b=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon)navigator.sendBeacon(C.endpoint,b);else fetch(C.endpoint,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}});}catch(e){}};})();
-</script>
-<script>
-/* 28/11 MEDIDOR (Backend, aprovado pelo Iago: só medir; a cliente não vê nada diferente).
-   Grava no quiz-tracker: abriu (quiz_start), tempo ATIVO na página (etapas 10-17), % do vídeo (etapas 30-34), viu o botão de
-   comprar (40), viu o "Agora não" (41), clicou em comprar (etapa 50 + checkout_click) e em "Agora não" (etapa 51 + recusa).
-   No banco ficam event, step_index, step_title, answer (qual botão) e duration_ms (ms desde que abriu). ?teste=1 não grava. */
-(function(){
-  if(!window.qtrack) return;
-  var t0=Date.now(), feito={};
-  function etapa(i,t,ev,extra){ if(feito[i]) return; feito[i]=1; var p={stepIndex:i,stepTitle:t,durationMs:Date.now()-t0}; if(extra) p.answer=extra; qtrack(ev||'step',p); }
-  qtrack('quiz_start',{stepIndex:0,stepTitle:'abriu a página',durationMs:0});
-  var ativo=0, MARCOS=[15,30,60,120,180,300,480,600];
-  var it=setInterval(function(){ if(document.visibilityState==='hidden') return; ativo++;
-    MARCOS.forEach(function(s,k){ if(ativo===s) etapa(10+k,'na página '+(s<60?s+' s':(s/60)+' min')); });
-    if(ativo>600) clearInterval(it); },1000);
-  function olhar(sels,i,t){ var els=[]; sels.forEach(function(s){ Array.prototype.forEach.call(document.querySelectorAll(s),function(e){els.push(e);}); });
-    if(!els.length||!('IntersectionObserver' in window)) return;
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&e.target.offsetParent!==null){ etapa(i,t,'step',e.target.id||e.target.className); io.disconnect(); } }); },{threshold:0.5});
-    els.forEach(function(e){ io.observe(e); }); }
-  olhar(['#ctaBtn'],40,'viu o botão de comprar');
-  olhar(['#declineBtn'],41,'viu o Agora não');
-  var EVENTOS=true;   // false no Anjo: ele já manda checkout_click e recusa por conta própria
-  document.addEventListener('click',function(ev){ var a=ev.target&&ev.target.closest&&ev.target.closest('#ctaBtn'); if(a){ if(EVENTOS&&!feito[50]) qtrack('checkout_click',{answer:a.id||'cta',durationMs:Date.now()-t0}); etapa(50,'clicou em comprar','step',a.id||'cta'); }
-    var n=ev.target&&ev.target.closest&&ev.target.closest('#declineBtn'); if(n){ if(EVENTOS&&!feito[51]) qtrack('recusa',{answer:n.id||'nao',durationMs:Date.now()-t0}); etapa(51,'clicou em Agora não','step',n.id||'nao'); } },true);
-  if(true){
-    var PCT=[10,25,50,75,90], tent=0;
-    var iv=setInterval(function(){ tent++; var sp=window.smartplayer;
-      if(sp&&sp.instances&&sp.instances.length){ var inst=sp.instances[sp.instances.length-1];
-        if(inst&&typeof inst.on==='function'){ clearInterval(iv);
-          try{ inst.on('timeupdate',function(){ try{ var v=inst.video||{}, d=v.duration||0, c=v.currentTime||inst.currentTime||0; if(!d) return;
-            PCT.forEach(function(p,k){ if(c/d*100>=p) etapa(30+k,'vídeo '+p+'%','step','s='+Math.round(c)); }); }catch(e){} }); }catch(e){} } }
-      if(tent>300) clearInterval(iv); },400);
-  }
-})();
-</script>
+
+
+
 </body>
 </html>

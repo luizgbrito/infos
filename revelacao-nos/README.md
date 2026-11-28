@@ -3,7 +3,7 @@
 Baixado em 28/11/2026.
 
 Para ver: `python3 -m http.server 8765` nesta pasta e abrir http://localhost:8765/1-quiz/index.html?dev=1
-Sempre com ?dev=1 (ou ?teste=1 no anjo): sem isso o pixel da Meta e o rastreador do dono disparam.
+Pixel da Meta, pixel do TikTok, UTMify e o quiz-tracker do dono original foram removidos (ficam funções vazias no lugar). As VSLs continuam no VTurb do dono, que mede as visualizações dos vídeos.
 
 | Pasta | Origem | O que é |
 |---|---|---|

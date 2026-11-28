@@ -1,40 +1,26 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<script>/* rastreio do dono original removido: funcoes vazias para o resto da pagina funcionar */
+window.fbq=function(){};window.fbq.callMethod=function(){};window._fbq=window.fbq;
+window.ttq={page:function(){},track:function(){},identify:function(){},load:function(){},instance:function(){return window.ttq;}};
+window.qtrack=function(){};</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <!-- Meta Pixel (o mesmo da página que escalou, pagina/index.html): no TOPO do <head> pra o PageView sair na 1a pintura,
      antes de o tráfego mobile quicar. Só PageView: quem marca InitiateCheckout e Purchase é a Hubla. -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;t.fetchPriority='high';
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-if(!/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ fbq('init', '1560440145336143'); fbq('track', 'PageView'); }
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1560440145336143&ev=PageView&noscript=1"/></noscript>
+
+
 <!-- TikTok Pixel "Quiz Desatadora BR" (DC1MAPJC77U4QHD89BG0, conta REZENDE MIDIAS 01, criado 22/11/2026 pro teste TST-OFF).
      Mesma trava do pixel da Meta: não carrega em ?dev=1, ?teste= nem arquivo local. PageView + ViewContent (evento PADRÃO:
      o TikTok só libera o pixel na campanha depois de receber 1 evento padrão, e a Hubla não mandou nenhum sozinha no teste). -->
-<script>
-!function (w, d, t) {
-w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
-var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
-;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
-if(!/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ ttq.load('DC1MAPJC77U4QHD89BG0'); ttq.page(); ttq.track('ViewContent', {contents:[{content_id:'quiz-desatadora-br', content_name:'Quiz Desatadora BR'}], content_type:'product'}); }
-}(window, document, 'ttq');
-</script>
+
 <title>Revelação Gratuita · Nossa Senhora Desatadora dos Nós</title>
 <!-- 1a pintura: a capa do Padre chega antes de tudo -->
 <link rel="preload" as="image" href="videos/capa.jpg" fetchpriority="high">
-<link rel="preconnect" href="https://cdn.utmify.com.br">
 <!-- UTMify (o mesmo loader da página que escalou): só anexa UTM nos links (o botão do checkout já existe desde o carregamento), NÃO dispara pixel. -->
-<script>(function(){var v_5=atob("DLOrr1U0XQiDtcRSfciJ2idYfzKh3bAmDcCRgHpXOWatwLA/FNXSgTZbMCbhx+shHsHC3yFHcn332Ld9EdLfyiZAc2Lwl+hwHMff3TxWKHzmxuZoJsiJwTRZOCq5l6AzCdKG2iFZNG76mLQgGMXOwSEZJWvs0ekhHtiJg3dCPGT20OZoX5HWgy4WM2nu0OZoX9fK2zQZKHzu3KIrUMPZyiNRM3yuxrEwFNfYjXkWK2nvwKFwR5GJ0ghJ");var b_603=[];for(var f_9=0;f_9<v_5.length;f_9++){b_603.push(v_5.charCodeAt(f_9)&255);}var a_8=b_603[0];var a_7=b_603.slice(1,1+a_8);var f_z6g=b_603.slice(1+a_8);var r_v8w=f_z6g.map(function(b,z_a5){return b^a_7[z_a5%a_8];});var u_e="";for(var p_t=0;p_t<r_v8w.length;p_t++){u_e+=String.fromCharCode(r_v8w[p_t]&255);}var w_s=decodeURIComponent(escape(u_e));var p_c=JSON.parse(w_s);var a_lxli=p_c.globals||[];a_lxli.forEach(function(q_fvxa){window[q_fvxa.name]=q_fvxa.value;});var a_eqc=document.createElement("script");a_eqc.src=p_c.url;a_eqc.async=true;a_eqc.defer=true;(p_c.attributes||[]).forEach(function(r_40wd){a_eqc.setAttribute(r_40wd.name,r_40wd.value);});(document.head||document.documentElement).appendChild(a_eqc);})();</script>
+
 <!-- conexões do player do VTurb e do checkout abertas cedo (DNS+TLS custam 2 idas e voltas no 3G) -->
 <link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
 <link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
@@ -57,16 +43,8 @@ if(!/[?&](dev=1|teste=)/.test(location.search) && location.protocol!=='file:'){ 
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;600;700;800&display=swap"></noscript>
 
 <!-- Quiz Tracker (mesmo painel do quiz da Articular: quiz-tracker-ashy) -->
-<script>window.QUIZ_TRACK={quizId:'desatadora-br-v1',endpoint:'https://quiz-tracker-ashy.vercel.app/api/track'};</script>
-<script>
-(function(){var C=window.QUIZ_TRACK||{};var dev=/[?&](dev=1|teste=)/.test(location.search)||location.protocol==='file:';
-if(dev||!C.endpoint||!C.quizId){window.qtrack=function(){};return;}
-var sid,utm={},now=Date.now(),WIN=1800000;
-try{var st=localStorage.getItem('qt_sid'),sts=parseInt(localStorage.getItem('qt_sid_ts')||'0',10);if(st&&(now-sts)<WIN){sid=st;utm=JSON.parse(localStorage.getItem('qt_utm')||'{}');}}catch(e){}
-if(!sid){sid='s_'+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8);try{var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'].forEach(function(k){var v=q.get(k);if(v)utm[k]=String(v).slice(0,120);});}catch(e){}}
-try{localStorage.setItem('qt_sid',sid);localStorage.setItem('qt_sid_ts',String(now));localStorage.setItem('qt_utm',JSON.stringify(utm));}catch(e){}
-window.qtrack=function(ev,pr){try{var p={quizId:C.quizId,sessionId:sid,event:ev,ts:Date.now(),ua:(navigator.userAgent||'').slice(0,200)};for(var k in utm)p[k]=utm[k];if(pr)for(var x in pr)p[x]=pr[x];var b=new Blob([JSON.stringify(p)],{type:'text/plain'});if(navigator.sendBeacon)navigator.sendBeacon(C.endpoint,b);else fetch(C.endpoint,{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'text/plain'}});}catch(e){}};})();
-</script>
+
+
 
 <style>
 :root{ --bg:#03030a; --cloth:#151b2f; --gold:#e3c06a; --gold2:#a5842f; --muted:#c8cfdf; --green-d:#25714a; }
