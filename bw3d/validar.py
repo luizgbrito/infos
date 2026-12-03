@@ -1,46 +1,73 @@
+"""Verify the landing page assets, public atlas samples, checkout links and scripts."""
+from html.parser import HTMLParser
 from pathlib import Path
-from bs4 import BeautifulSoup
-from PIL import Image
 from urllib.parse import urlparse
-import subprocess, re
-root=Path(__file__).resolve().parent
-soup=BeautifulSoup((root/'index.html').read_text(encoding='utf-8'),'html.parser')
-assets=[]
-for tag in soup.select('[src],[poster],link[rel="stylesheet"][href]'):
- u=tag.get('src') or tag.get('poster') or tag.get('href')
- if u and not u.startswith(('http:', 'https:', 'data:', '//')):
-  assets.append(u.split('?',1)[0])
-assert all((root/a).is_file() for a in assets),[a for a in assets if not (root/a).is_file()]
-assert soup.html.get('lang')=='es'
-assert len(soup.select('h1'))==1
-assert all(x.get('alt') is not None for x in soup.select('img'))
-assert all(x.get('width') and x.get('height') for x in soup.select('img'))
-assert len(soup.select('img'))==20
-local_images={a for a in assets if a.startswith('images/')}
-assert len(local_images)==21
-assert all(a.startswith('images/es/') for a in local_images)
-assert len([a for a in assets if a.startswith('media/es/')])==4
-assert len(soup.select('[data-bw3d-checkout]'))==2
-assert soup.select_one('#comprar') is not None
-config=(root/'js/config.js').read_text()
-checkout=re.search(r'checkoutUrl:\s*"([^"]+)"', config)
-assert checkout, 'Falta la URL del checkout'
-payment_url=urlparse(checkout.group(1))
-assert payment_url.scheme=='https' and payment_url.netloc=='pay.cakto.com.br' and payment_url.path.strip('/')
-assert all(a.get('href')==checkout.group(1) for a in soup.select('[data-bw3d-checkout]'))
-# Validate inline JS as well, not only external JS files.
-for i,s in enumerate(soup.find_all('script')):
- if s.get('src') or not s.string or not s.string.strip(): continue
- tmp=root/('.bw3d_inline_check_%s.js' % i)
- try:
-  tmp.write_text(s.string,encoding='utf8')
-  subprocess.run(['node','--check',str(tmp)],check=True,capture_output=True)
- finally:
-  tmp.unlink(missing_ok=True)
-assert not any(x in (root/'index.html').read_text().lower() for x in ['impultienda.ar','shopify.com'])
-for p in (root/'js').glob('*.js'):
- subprocess.run(['node','--check',str(p)],check=True)
-for a in local_images:
- with Image.open(root/a) as im: im.verify()
-assert all(a.get('href')=='#comprar' for a in soup.select('a[href^="#"]'))
-print('APROVADO: estrutura, imagens, recursos locais, CTAs, sintaxe JS')
+import re
+import subprocess
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = []
+        self.inline = []
+        self.script = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        self.tags.append((tag, attrs))
+        if tag == 'script' and 'src' not in attrs:
+            self.script = []
+
+    def handle_data(self, data):
+        if self.script is not None:
+            self.script.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == 'script' and self.script is not None:
+            self.inline.append(''.join(self.script))
+            self.script = None
+
+
+source = (ROOT / 'index.html').read_text()
+page = Page()
+page.feed(source)
+tags = page.tags
+assert [a['lang'] for tag, a in tags if tag == 'html'] == ['es']
+assert sum(tag == 'h1' for tag, _ in tags) == 1
+ids = {a['id'] for _, a in tags if 'id' in a}
+assert {'comprar', 'atlas-preview-dialog', 'atlas-sample-map', 'atlas-sample-3d'} <= ids
+assert all({'alt', 'width', 'height'} <= a.keys() for tag, a in tags if tag == 'img')
+sample_links = [a['href'] for tag, a in tags if tag == 'a' and a.get('aria-label', '').startswith('Ampliar lámina')]
+assert len(sample_links) == len(set(sample_links)) == 6
+assets = set(sample_links) | {'images/es/relieve-mediterraneo.webp'}
+for tag, attrs in tags:
+    address = attrs.get('src') or attrs.get('poster')
+    if tag == 'link' and attrs.get('rel') == 'stylesheet':
+        address = attrs['href']
+    if address and not address.startswith(('https:', 'http:', 'data:', '//')):
+        assets.add(address.split('?', 1)[0])
+missing = [asset for asset in assets if not (ROOT / asset).is_file()]
+assert not missing, missing
+for asset in assets:
+    if asset.startswith('images/'):
+        assert asset.startswith('images/es/'), asset
+        with Image.open(ROOT / asset) as image:
+            image.verify()
+
+config = (ROOT / 'js/config.js').read_text()
+checkout = re.search(r'checkoutUrl:\s*"([^"]+)"', config).group(1)
+payment_url = urlparse(checkout)
+assert (payment_url.scheme, payment_url.netloc) == ('https', 'pay.cakto.com.br') and payment_url.path.strip('/')
+assert [a['href'] for tag, a in tags if tag == 'a' and 'data-bw3d-checkout' in a] == [checkout] * 2
+assert all(a['href'][1:] in ids for tag, a in tags if tag == 'a' and a.get('href','').startswith('#'))
+assert not any(domain in source.lower() for domain in ('impultienda.ar', 'shopify.com'))
+for script in page.inline:
+    subprocess.run(['node', '--check', '-'], input=script, text=True, check=True, capture_output=True)
+for script in (ROOT / 'js').glob('*.js'):
+    subprocess.run(['node', '--check', str(script)], check=True)
+print('Aprobado: láminas, demos, imágenes, vistas, checkout y sintaxis JavaScript.')
