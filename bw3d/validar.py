@@ -43,9 +43,9 @@ ids = {a['id'] for _, a in tags if 'id' in a}
 assert {'comprar', 'uso-track', 'uso-prev', 'uso-next'} <= ids
 assert all({'alt', 'width', 'height'} <= a.keys() for tag, a in tags if tag == 'img')
 assert {a['poster'] for tag, a in tags if tag == 'video'} == {
-    'images/app-mapa-poster.jpg', 'images/app-exp-poster.jpg',
+    'images/app-mapa-poster.webp', 'images/app-exp-poster.jpg',
 }
-assert {a['src'] for tag, a in tags if tag == 'source'} == {
+assert {a['src'].split('?', 1)[0] for tag, a in tags if tag == 'source'} == {
     'media/app-mapa.webm', 'media/app-mapa.mp4',
     'media/app-exp.webm', 'media/app-exp.mp4',
 }
