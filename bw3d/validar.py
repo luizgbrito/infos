@@ -1,4 +1,4 @@
-"""Verify the landing page assets, public atlas samples, checkout links and scripts."""
+"""Verify landing page assets, video previews, checkout links and scripts."""
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -40,11 +40,18 @@ tags = page.tags
 assert [a['lang'] for tag, a in tags if tag == 'html'] == ['es']
 assert sum(tag == 'h1' for tag, _ in tags) == 1
 ids = {a['id'] for _, a in tags if 'id' in a}
-assert {'comprar', 'atlas-preview-dialog', 'atlas-sample-map', 'atlas-sample-3d'} <= ids
+assert {'comprar', 'uso-track', 'uso-prev', 'uso-next'} <= ids
 assert all({'alt', 'width', 'height'} <= a.keys() for tag, a in tags if tag == 'img')
-sample_links = [a['href'] for tag, a in tags if tag == 'a' and a.get('aria-label', '').startswith('Ampliar lámina')]
-assert len(sample_links) == len(set(sample_links)) == 6
-assets = set(sample_links) | {'images/es/relieve-mediterraneo.webp'}
+assert {a['poster'] for tag, a in tags if tag == 'video'} == {
+    'images/app-mapa-poster.jpg', 'images/app-exp-poster.jpg',
+}
+assert {a['src'] for tag, a in tags if tag == 'source'} == {
+    'media/app-mapa.webm', 'media/app-mapa.mp4',
+    'media/app-exp.webm', 'media/app-exp.mp4',
+}
+assert len({a['src'] for tag, a in tags if tag == 'img'
+            and a['src'].startswith('images/muestra-')}) == 6
+assets = set()
 for tag, attrs in tags:
     address = attrs.get('src') or attrs.get('poster')
     if tag == 'link' and attrs.get('rel') == 'stylesheet':
@@ -55,7 +62,6 @@ missing = [asset for asset in assets if not (ROOT / asset).is_file()]
 assert not missing, missing
 for asset in assets:
     if asset.startswith('images/'):
-        assert asset.startswith('images/es/'), asset
         with Image.open(ROOT / asset) as image:
             image.verify()
 
@@ -63,11 +69,15 @@ config = (ROOT / 'js/config.js').read_text()
 checkout = re.search(r'checkoutUrl:\s*"([^"]+)"', config).group(1)
 payment_url = urlparse(checkout)
 assert (payment_url.scheme, payment_url.netloc) == ('https', 'pay.cakto.com.br') and payment_url.path.strip('/')
-assert [a['href'] for tag, a in tags if tag == 'a' and 'data-bw3d-checkout' in a] == [checkout] * 2
+assert [a['href'] for tag, a in tags if tag == 'a' and 'data-bw3d-checkout' in a] == [checkout]
 assert all(a['href'][1:] in ids for tag, a in tags if tag == 'a' and a.get('href','').startswith('#'))
-assert not any(domain in source.lower() for domain in ('impultienda.ar', 'shopify.com'))
+assert '<div class="price-big">US$\u00a017</div>' in source
+assert '<div class="price-ahorro">AHORRA US$ 37</div>' in source
+assert not any(old_tracking in source.lower() for old_tracking in (
+    'impultienda.ar', 'clarity.ms', '1452084040090132', 'supabase-anon-key',
+))
 for script in page.inline:
     subprocess.run(['node', '--check', '-'], input=script, text=True, check=True, capture_output=True)
 for script in (ROOT / 'js').glob('*.js'):
     subprocess.run(['node', '--check', str(script)], check=True)
-print('Aprobado: láminas, demos, imágenes, vistas, checkout y sintaxis JavaScript.')
+print('Aprobado: láminas, videos, imágenes, checkout y sintaxis JavaScript.')
